@@ -93,10 +93,13 @@
   programs.ssh.askPassword = lib.mkForce
   "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
-  # 26.11 : plasma6 fixe maintenant environment.variables.QT_QPA_PLATFORMTHEME
-  # à "qt5ct" par défaut, en conflit avec notre qt6ct. On force qt6ct.
+  # 26.11 : services.desktopManager.cosmic fixe déjà qt.platformTheme =
+  # mkDefault "qt5ct" (qui pilote QT_QPA_PLATFORMTHEME via qt.nix) — c'est
+  # la valeur qui active qt5ct/qt6ct. Notre ancien réglage manuel de
+  # QT_QPA_PLATFORMTHEME via environment.sessionVariables entrait en
+  # conflit direct avec ça une fois réinjecté dans environment.variables
+  # (même priorité). On retire ce réglage et on laisse le défaut cosmic.
   environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
-     PATH="$HOME/.cargo/bin:$PATH";
+    PATH = "$HOME/.cargo/bin:$PATH";
   };
 }
