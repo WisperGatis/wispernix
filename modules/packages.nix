@@ -117,8 +117,12 @@
     unstable.crush
     unstable.t3code
     # Its test suite needs the gh CLI at build time, which the Nix sandbox lacks.
-    (inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
+    # 26.11 : rusqlite se lie désormais dynamiquement à libsqlite3 (plus de
+    # bundled par défaut ?), mais le flake ne déclare pas sqlite comme
+    # buildInputs → échec au link ("cannot find -lsqlite3"). Ajouté ici.
+    (inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       doCheck = false;
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
     }))
     unstable.herdr-desktop
 
