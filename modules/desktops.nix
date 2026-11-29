@@ -68,18 +68,15 @@
       ''))
   ];
 
+  # 26.11 : enableSystemMonitoring/enableVPN/enableDynamicTheming/
+  # enableAudioWavelength/enableCalendarEvents n'ont plus d'effet (fonctionnalités
+  # désormais intégrées par défaut ou détectées à l'exécution) : retirés.
   programs.dms-shell = {
     enable = true;
 
     systemd = {
       enable = false;
     };
-
-    enableSystemMonitoring = true;
-    enableVPN = true;
-    enableDynamicTheming = true;
-    enableAudioWavelength = true;
-    enableCalendarEvents = true;
   };
 
   # Ajouter COSMIC.
