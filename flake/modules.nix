@@ -190,7 +190,11 @@
     inputs.rhun-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     # The twintail flake hardcodes a stale pnpm hash, so override it here.
     # 26.11's pnpm bump changed fetchPnpmDeps output again, recomputed hash.
+    # 26.11 also made cargoSetupHook force -sys crates (here aws-lc-sys) onto
+    # system libs by default; nixpkgs' openssl isn't AWS-LC, so let it build
+    # its bundled copy instead (same pattern as codex/herdr-desktop above).
     (inputs.twintail.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (new: old: {
+      dontCargoUseSystemLibs = true;
       pnpmDeps = pkgs.fetchPnpmDeps {
         inherit (new) pname version src;
         fetcherVersion = 4;
