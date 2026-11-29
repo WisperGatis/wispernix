@@ -62,11 +62,14 @@
     inputs.opera-flake.overlays.default
     # Twintail launcher: pnpm deps need fetcherVersion 4 to build.
     (final: prev: {
+      # 26.11 a bumpé pnpm dans nixpkgs, ce qui change la sortie de
+      # fetchPnpmDeps même pour un code source identique : ce hash a dû
+      # être recalculé.
       twintaillauncher = prev.twintaillauncher.overrideAttrs (new: old: {
         pnpmDeps = final.fetchPnpmDeps {
           inherit (new) pname version src;
           fetcherVersion = 4;
-          hash = "sha256-q2FYYJ2NabXo5efcaulsdN78+tSaqRIUChIXpomGPx0=";
+          hash = "sha256-lpqberANUFYlPKn83WeK2H5owlODjxEKxgU8aw1q6to=";
         };
       });
     })
@@ -186,11 +189,12 @@
     zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.rhun-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     # The twintail flake hardcodes a stale pnpm hash, so override it here.
+    # 26.11's pnpm bump changed fetchPnpmDeps output again, recomputed hash.
     (inputs.twintail.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (new: old: {
       pnpmDeps = pkgs.fetchPnpmDeps {
         inherit (new) pname version src;
         fetcherVersion = 4;
-        hash = "sha256-q2FYYJ2NabXo5efcaulsdN78+tSaqRIUChIXpomGPx0=";
+        hash = "sha256-lpqberANUFYlPKn83WeK2H5owlODjxEKxgU8aw1q6to=";
       };
     }))
     #inputs.brave.packages.${pkgs.stdenv.hostPlatform.system}.default
