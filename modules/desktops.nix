@@ -31,6 +31,9 @@
   lib.mkForce "${pkgs.gnome-gsettings-overrides or pkgs.budgie-desktop}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
 
   programs.niri.enable = true;
+  # 26.11 : plasma6 et niri fixent tous deux defaultSession par défaut,
+  # ce qui entre en conflit (même priorité, valeurs différentes). On force niri.
+  services.displayManager.defaultSession = lib.mkForce "niri";
   # Hyprland 0.57 (unstable). The portal comes from the same set so the two match.
   programs.hyprland = {
     enable = true;
