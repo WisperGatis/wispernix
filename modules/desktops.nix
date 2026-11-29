@@ -71,7 +71,7 @@
   # 26.11 : enableSystemMonitoring/enableVPN/enableDynamicTheming/
   # enableAudioWavelength/enableCalendarEvents n'ont plus d'effet (fonctionnalités
   # désormais intégrées par défaut ou détectées à l'exécution) : retirés.
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
 
     systemd = {
@@ -93,8 +93,10 @@
   programs.ssh.askPassword = lib.mkForce
   "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
+  # 26.11 : plasma6 fixe maintenant environment.variables.QT_QPA_PLATFORMTHEME
+  # à "qt5ct" par défaut, en conflit avec notre qt6ct. On force qt6ct.
   environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt6ct";
+    QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
      PATH="$HOME/.cargo/bin:$PATH";
   };
 }
