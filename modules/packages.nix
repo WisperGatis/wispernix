@@ -281,7 +281,17 @@
 
     unstable.cmatrix
     weathr
-    inputs.betterbird-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # betterbird-nix est pinné sur 153.6.0esr-bb12, que Betterbird a purgé de
+    # son LinuxArchive (404) depuis la sortie de la 153.8.0esr-bb14 (21 nov 2026).
+    # Le flake upstream n'a pas encore été mis à jour : on override src/version
+    # en attendant qu'il le soit.
+    (inputs.betterbird-nix.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      version = "153.8.0esr-bb14";
+      src = pkgs.fetchurl {
+        url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.8.0esr-bb14.en-US.linux-x86_64.tar.xz";
+        hash = "sha256-mJVp7tUip2eSoYFoHIyqqs7hhVmbD1uMT/Wk/p2SEpI=";
+      };
+    }))
     inputs.amane.packages.x86_64-linux.default
   ];
 }
