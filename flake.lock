@@ -573,11 +573,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796075073,
-        "narHash": "sha256-AM4et5nYiIszf87XQRdDwtnxW4vanQT60iQkFwgybPM=",
+        "lastModified": 1796078113,
+        "narHash": "sha256-32xTZ0aJRp2RIKOdLzrVgw5jNfsehFWrvnvVXyg5+HI=",
         "ref": "refs/heads/main",
-        "rev": "e461a6595067ee93ad491678737a1f5967830747",
-        "revCount": 590,
+        "rev": "8dba049db44bcffbf3f8062aa3cafef7ee04e81d",
+        "revCount": 594,
         "type": "git",
         "url": "https://github.com/noctalia-dev/luciole"
       },
@@ -894,11 +894,10 @@
       "locked": {
         "lastModified": 1796079040,
         "narHash": "sha256-DFu/o17/cUEQiSCcFVxNhQvGLzhvFzmsrL5TZ2hXmDM=",
-        "ref": "refs/heads/main",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-shell",
         "rev": "b32f18bed825a32ad590aa57eb5f350d80e6bda1",
-        "shallow": true,
-        "type": "git",
-        "url": "https://github.com/noctalia-dev/noctalia-shell"
+        "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
