@@ -133,7 +133,9 @@
     unstable.hyprland
     unstable.dwm
     unstable.labwc
-    unstable.noctalia
+    # Bleeding edge : flake dédié suivant main, nixpkgs est pinné sur le
+    # dernier tag (v5.6.0) qui traîne derrière les commits post-release.
+    inputs.noctalia-shell.packages.${pkgs.stdenv.hostPlatform.system}.default
     unstable.umbriel
     unstable.noctalia-greeter
     #unstable.mango

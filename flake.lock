@@ -885,6 +885,27 @@
         "type": "github"
       }
     },
+    "noctalia-shell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796079040,
+        "narHash": "sha256-DFu/o17/cUEQiSCcFVxNhQvGLzhvFzmsrL5TZ2hXmDM=",
+        "ref": "refs/heads/main",
+        "rev": "b32f18bed825a32ad590aa57eb5f350d80e6bda1",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/noctalia-dev/noctalia-shell"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia-shell",
+        "type": "github"
+      }
+    },
     "obscura": {
       "inputs": {
         "crane": "crane",
@@ -1030,6 +1051,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia-greeter": "noctalia-greeter",
+        "noctalia-shell": "noctalia-shell",
         "obscura-vpn": "obscura-vpn",
         "opera-flake": "opera-flake",
         "quickemu": "quickemu",
