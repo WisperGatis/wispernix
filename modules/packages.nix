@@ -117,8 +117,12 @@
     unstable.crush
     unstable.t3code
     # Its test suite needs the gh CLI at build time, which the Nix sandbox lacks.
-    (inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
+    # 26.11 : rusqlite se lie désormais dynamiquement à libsqlite3 (plus de
+    # bundled par défaut ?), mais le flake ne déclare pas sqlite comme
+    # buildInputs → échec au link ("cannot find -lsqlite3"). Ajouté ici.
+    (inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       doCheck = false;
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
     }))
     unstable.herdr-desktop
 
@@ -281,7 +285,21 @@
 
     unstable.cmatrix
     weathr
-    inputs.betterbird-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # betterbird-nix est pinné sur 153.6.0esr-bb12, que Betterbird a purgé de
+    # son LinuxArchive (404) depuis la sortie de la 153.8.0esr-bb14 (21 nov 2026).
+    # Le flake upstream n'a pas encore été mis à jour. `default` n'est qu'un
+    # wrapThunderbird autour de `betterbird-unwrapped` : il faut overrider ce
+    # dernier, puis re-wrapper, sinon le wrapper référence toujours l'ancien
+    # dérivé non-wrappé (et donc la vieille URL 404).
+    (pkgs.wrapThunderbird
+      (inputs.betterbird-nix.packages.${pkgs.stdenv.hostPlatform.system}.betterbird-unwrapped.overrideAttrs (old: {
+        version = "153.8.0esr-bb14";
+        src = pkgs.fetchurl {
+          url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.8.0esr-bb14.en-US.linux-x86_64.tar.xz";
+          hash = "sha256-mJVp7tUip2eSoYFoHIyqqs7hhVmbD1uMT/Wk/p2SEpI=";
+        };
+      }))
+      { libName = "betterbird"; })
     inputs.amane.packages.x86_64-linux.default
   ];
 }

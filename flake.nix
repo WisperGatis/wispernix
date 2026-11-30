@@ -2,7 +2,7 @@
   description = "wisp nixos";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     obscura-vpn.url = "path:./obscura-vpn";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
@@ -70,7 +70,7 @@
     };
 
     # Luciole : gestionnaire de fichiers Wayland de Noctalia.
-    # Exige wayland-protocols >= 1.49, absent de nixos-26.05 : on suit unstable.
+    # Exige wayland-protocols >= 1.49, absent de nixos-26.11 : on suit unstable.
     luciole = {
       url = "git+https://github.com/noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -108,7 +108,7 @@
     };
     
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -2,6 +2,10 @@
 {
   programs.fish = {
     enable = true;
+    # Même bug que côté NixOS (modules/programs.nix) : fish 4.9.3 n'a plus
+    # tools/create_manpage_completions.py, et le module home-manager fish
+    # s'appuie dessus. Désactivé en attendant le correctif upstream.
+    generateCompletions = false;
 
     # Prompt = native functions in config/fish (a port of the starship layout,
     # same Noctalia palette). Tide is gone.
