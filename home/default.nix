@@ -84,9 +84,6 @@ in
   home.username = "wisp";
   home.homeDirectory = "/home/wisp";
   home.stateVersion = "26.05";
-  # home-manager n'a pas encore de branche release-26.11 (nixpkgs l'a dépassé) ;
-  # on suit nixpkgs 26.11 via follows en attendant, donc on coupe cet avertissement.
-  home.enableNixpkgsReleaseCheck = false;
 
   programs.home-manager.enable = true;
   programs.simple-wallpaper-engine.enable = true;
