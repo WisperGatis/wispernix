@@ -3,6 +3,7 @@
     ./boot.nix
     ./locales.nix
     ./network.nix
+    ./tailscale.nix
     ./nix.nix
     ./audio.nix
     ./graphics.nix
