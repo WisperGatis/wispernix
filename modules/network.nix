@@ -3,6 +3,11 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
+  # systemd-resolved gère le DNS : Obscura s'y branche pour poser le DNS du tunnel,
+  # et Tailscale/MagicDNS s'y intègre proprement au lieu de réécrire resolv.conf.
+  services.resolved.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
+
   # Bloque les domaines d'analytics insightjs.
   networking.extraHosts = ''
     0.0.0.0 insightjs.com
