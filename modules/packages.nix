@@ -44,6 +44,7 @@
     inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     lsd
     htop
+    unstable.ripgrep
 
     # -- Editors -----------------------------------------------------
 
