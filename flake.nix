@@ -64,6 +64,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # noctalia-shell : nixpkgs épingle le dernier tag (v5.6.0), mais le repo a
+    # des commits post-tag non encore versionnés. On suit main directement
+    # pour le bleeding edge.
+    noctalia-shell = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
