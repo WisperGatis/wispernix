@@ -278,6 +278,10 @@
     proton-vpn
     softether
 
+    # -- Auth --------------------------------------------------------
+    
+    ente-auth
+
     # -- Downloads, archives & filesystems ---------------------------
 
     qbittorrent
