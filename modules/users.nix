@@ -11,6 +11,9 @@
       "video"
       "libvirtd"
       "docker"
+      # Obscura : le service autorise les commandes des membres du groupe.
+      # Déclaratif pour ne plus perdre l'accès à chaque rebuild.
+      "obscura"
     ];
 
     packages = with pkgs; [
