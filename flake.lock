@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796160130,
-        "narHash": "sha256-8YLHtr2oyIBtCGhvtwKfq+W2BQWqm0CrTSEK3QoP4QA=",
+        "lastModified": 1796235976,
+        "narHash": "sha256-ueB4ttBQP6qNjjsHEmc85+l34CNACmcrJOWhNDlkXzA=",
         "owner": "akitaonrails",
         "repo": "ai-usagebar",
-        "rev": "60ca59dfa5637ca567523bd11af8a89e510a5fb1",
+        "rev": "a8c4cf90b986a7c1153c36bea662861a5e954ac7",
         "type": "github"
       },
       "original": {
@@ -157,11 +157,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796221933,
-        "narHash": "sha256-uNNLNH2obdetP7LBaRJ7P8RTCtIXdJqNKlasXo9Ym7Y=",
+        "lastModified": 1796232293,
+        "narHash": "sha256-E0VcmQ1mBjbynGK7sLEM/cUxTR51qojGLV3h1EyojBQ=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "a3a2ede688f75c1f93e2e32311d4aa41a5feb3fb",
+        "rev": "92e03752f610ba15737695d411854d5e2b27eb7b",
         "type": "github"
       },
       "original": {
@@ -573,11 +573,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796228214,
-        "narHash": "sha256-/k4djnOF3wzaFhQyKd8nE6U91A6HPModyu7TnxdpyCk=",
+        "lastModified": 1796235722,
+        "narHash": "sha256-PBuPriCqW9yJuVDArSZozBZMG6BB4bYwKaae+rQdsTA=",
         "ref": "refs/heads/main",
-        "rev": "22c483892ba52a38a51470baa0120a87ed4e5b8a",
-        "revCount": 624,
+        "rev": "aadff3072e7e63262ce91ee3b6fd47d19c6f616d",
+        "revCount": 627,
         "type": "git",
         "url": "https://github.com/noctalia-dev/luciole"
       },
