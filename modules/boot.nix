@@ -9,6 +9,15 @@
 
   #boot.kernelPackages = pkgs.linuxPackages_cachyos-bore;
 
+  # EAC-compatible CachyOS kernel (experimental, xddxdd/nix-cachyos-kernel).
+  # Needs the signed systemd-boot and the CachyOS EAC CA enrolled in Secure Boot.
+  specialisation.eac.configuration = {
+    boot.kernelPackages =
+      inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-eac;
+    systemd.package =
+      inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux.systemd-with-signed-bootloader;
+  };
+
   # To uncomment and comment the above block to enable Zen kernel
   #boot.kernelPackages = pkgs.linuxPackages_zen;
   # Adding a lts just in case.
