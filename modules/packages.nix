@@ -43,6 +43,7 @@
     #herdr
     inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     lsd
+    eza
     htop
     unstable.ripgrep
 
