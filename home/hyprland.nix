@@ -10,6 +10,8 @@ let
 
   # Rofi lit le thème et les couleurs générées par Matugen.
   rofiTheme = "${home}/.config/rofi/theme.rasi";
+  # Le lanceur (drun/run/window) a son propre thème, avec le fond d'écran actif en image.
+  rofiLauncherTheme = "${home}/.config/rofi/launcher.rasi";
 
   # Palettes classiques (valeurs des thèmes publiés). Chacune produit colors.css (Waybar)
   # et colors.rasi (Rofi), avec les mêmes noms que les modèles Matugen.
@@ -71,6 +73,9 @@ let
       [ -n "$img" ] || exit 0
       path="${wallpaperDir}/$img"
       awww img "$path" --transition-type grow
+      # Image du lanceur Rofi : recadrage du fond d'écran actif.
+      ${thumbnailPython}/bin/python3 ${../config/rofi/wallpaper-thumbnails.py} current "$path" \
+        "''${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-menu/current.png" || true
       if [ -n "$mode" ]; then
         matugen image "$path" --mode "$mode"
       else
@@ -355,18 +360,19 @@ in
   # Rofi : menu de lancement, émojis en mode "emoji", thème Matugen.
   xdg.configFile."rofi/config.rasi".text = ''
     configuration {
-      modi: "drun,run,window,emoji";
+      modi: "drun,run,window";
       show-icons: true;
       drun-display-format: "{name}";
-      display-drun: "앱";
-      display-run: "실행";
-      display-window: "창";
-      display-emoji: "이모지";
+      display-drun: "APPS";
+      display-run: "RUN";
+      display-window: "WINDOW";
+      display-emoji: "EMOJI";
     }
 
-    @theme "${rofiTheme}"
+    @theme "${rofiLauncherTheme}"
   '';
   xdg.configFile."rofi/theme.rasi".source = ../config/rofi/theme.rasi;
+  xdg.configFile."rofi/launcher.rasi".source = ../config/rofi/launcher.rasi;
 
   # Matugen écrit colors.rasi et colors.css ; avant le premier passage, on pose des valeurs par défaut
   # pour que Rofi et Waybar puissent lire leurs fichiers (un import manquant les bloque).

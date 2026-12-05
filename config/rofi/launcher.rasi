@@ -1,0 +1,121 @@
+/* Lanceur Rofi (apps / run / window) : image du fond d'écran actif à gauche, liste à droite.
+   L'image est générée par wallpaper-menu (~/.cache/wallpaper-menu/current.png). */
+@import "colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 11";
+    background-color: transparent;
+    text-color: @on-surface;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 1000px;
+    height: 500px;
+    background-color: @surface;
+    border: 2px;
+    border-color: @primary;
+    border-radius: 4px;
+}
+
+mainbox {
+    orientation: horizontal;
+    children: [ "imagebox", "listbox" ];
+}
+
+/* Côté gauche : fond d'écran actif, recadré en hauteur. */
+imagebox {
+    expand: false;
+    width: 500px;
+    padding: 20px;
+    spacing: 20px;
+    orientation: vertical;
+    background-color: @surface;
+    background-image: url("~/.cache/wallpaper-menu/current.png", height);
+    children: [ "inputbar", "dummy", "mode-switcher" ];
+}
+
+dummy {
+    expand: true;
+}
+
+inputbar {
+    spacing: 12px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    background-color: @surface;
+    children: [ "textbox-icon", "entry" ];
+}
+
+textbox-icon {
+    expand: false;
+    str: "";
+    text-color: @on-surface;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @on-surface;
+    text-color: @on-surface;
+}
+
+mode-switcher {
+    spacing: 20px;
+}
+
+button {
+    padding: 14px;
+    border-radius: 6px;
+    background-color: @surface;
+    text-color: @on-surface;
+    horizontal-align: 0.5;
+}
+
+button selected {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+/* Côté droit : liste des résultats. */
+listbox {
+    padding: 20px;
+    background-color: @surface;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 10px;
+}
+
+element {
+    padding: 8px 12px;
+    spacing: 16px;
+    border-radius: 8px;
+    orientation: horizontal;
+}
+
+element-icon {
+    size: 2.2em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+element selected.normal {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+element selected.normal element-text,
+element selected.normal element-icon {
+    text-color: @on-primary;
+}
