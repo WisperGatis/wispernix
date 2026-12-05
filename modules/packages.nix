@@ -280,6 +280,8 @@
     mullvad
     proton-vpn
     softether
+    anydesk
+    parsec-bin
 
     # -- Auth --------------------------------------------------------
     
