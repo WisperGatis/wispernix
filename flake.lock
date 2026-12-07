@@ -70,11 +70,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796573213,
-        "narHash": "sha256-4SOGD2EA0iNqzHF21zVhjP2wd1esZrRTBqv4jwKrfBs=",
+        "lastModified": 1796623543,
+        "narHash": "sha256-/yf0iE2twipW94Zs3F6Wc7d/obXmucVEVYHxVdfDyPc=",
         "owner": "devitek",
         "repo": "artcraft-nixos",
-        "rev": "b0aa8877eed30028503cd5d82f36561d7da60e09",
+        "rev": "7d02350875e1cdeafae644d2eaecc9ca426e8096",
         "type": "github"
       },
       "original": {
@@ -573,11 +573,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796582325,
-        "narHash": "sha256-JeEnUHPqUaLVmppO3c0//mUNSz5+M0oKi1cgXU/JqWQ=",
+        "lastModified": 1796618435,
+        "narHash": "sha256-idGpYztYlBHLFvRak6YOLez4c3+036441LWFjAj3fC8=",
         "ref": "refs/heads/main",
-        "rev": "07b00135b994afc5010757ef77dd487d2078fa31",
-        "revCount": 685,
+        "rev": "ae974b98f667d22dfe687f9f1e1eebd67d90e3a6",
+        "revCount": 687,
         "type": "git",
         "url": "https://github.com/noctalia-dev/luciole"
       },
@@ -617,11 +617,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1796528601,
-        "narHash": "sha256-LUmT8FF4QkRbGnKGQWU0X5ND0vgVdKaD8wMBBnH/5fM=",
+        "lastModified": 1796639423,
+        "narHash": "sha256-6wzDSndFkXiWVO0uhxWsSifG1ad3yyNLxVx7rcqdyKA=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "6ac624f4f09b906446530951816bbcc88032656a",
+        "rev": "e99186501cbace95433b0a451f228c5d63d1c008",
         "type": "github"
       },
       "original": {
@@ -1332,11 +1332,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796450054,
-        "narHash": "sha256-VZZzWU/8c3Nkh2yYujLcMdj/4c4lRT8xlmC/SRsDErY=",
+        "lastModified": 1796605007,
+        "narHash": "sha256-GQWb3lJ8521Bp6BgkQ3YJ+H/nlNd8F7wjyyXUd4kjbA=",
         "owner": "Yuna404",
         "repo": "TwintailFlake",
-        "rev": "ea8b377f98b8467e6a80b348006a7cbab35f2976",
+        "rev": "6c999d1915c12c8eb8d5fb7366406d8b93e0e33d",
         "type": "github"
       },
       "original": {
