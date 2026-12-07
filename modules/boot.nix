@@ -17,7 +17,13 @@
   # Mesa git integration.
   #chaotic.mesa-git.enable = true;
 
-  boot.loader.systemd-boot.enable = true;
+  # Bootloader: Limine (replaces systemd-boot).
+  boot.loader.systemd-boot.enable = false;
+  boot.loader.limine = {
+    enable = true;
+    efiSupport = true;
+    maxGenerations = 10;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 5;
 }
