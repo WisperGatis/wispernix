@@ -92,6 +92,42 @@ passes = 2
 radius = 6
 
 ############
+# Animations
+############
+# Docs: https://docs.noctalia.dev/umbriel/animation/
+# Curves: linear, ease, easeout, snappy, bounce, elastic, "x1,y1,x2,y2" bezier,
+# or "spring:<damping>,<stiffness>" (damping < 1 overshoots a bit).
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+# Window open: pop in with a little spring.
+[animation.windows_in]
+enabled = true
+style = "popin"
+scale = 0.8
+curve = "spring:1,900"
+
+# Window close: shrink + fade.
+[animation.windows_out]
+enabled = true
+style = "popin"
+scale = 0.85
+curve = "spring:1,1400"
+
+# Workspace switch: slide.
+[animation.workspaces]
+enabled = true
+style = "slide"
+curve = "spring:1,800"
+
+# Noctalia animates its own surfaces; compositor animations on top glitch.
+[animation.layers]
+enabled = false
+
+############
 # Layout
 ############
 
