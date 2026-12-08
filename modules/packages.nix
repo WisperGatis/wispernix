@@ -216,7 +216,7 @@
     google-chrome
     unstable.librewolf
     unstable.tor-browser
-    floorp-bin
+    #floorp-bin
     mullvad-browser
     #pkgs.opera
     #inputs.waterfox.packages.${pkgs.stdenv.hostPlatform.system}.default
