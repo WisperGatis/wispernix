@@ -235,7 +235,6 @@ position = [0, 0]
 scale = 1.0
 vrr = "always"
 workspaces = 10
-workspace_axis = "horizontal"  # TEST: workspaces side by side (default "vertical"); scrolling columns then run top to bottom
 
 [output.DP-1]
 mode = "1920x1080@143.992"
@@ -243,7 +242,6 @@ position = [1920, 0]
 scale = 1.0
 vrr = "always"
 workspaces = 10
-workspace_axis = "horizontal"  # TEST: workspaces side by side (default "vertical"); scrolling columns then run top to bottom
 
 ###########################
 # Screen effects (shaders)
