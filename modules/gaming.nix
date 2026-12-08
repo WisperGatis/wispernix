@@ -2,8 +2,9 @@
 {
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam.override {
-      extraArgs = "-system-composer -cef-disable-gpu-compositing";
-    };
+    # Millennium now comes from nixpkgs (upstream removed its own flake).
+    # Previously: extraArgs = "-system-composer -cef-disable-gpu-compositing";
+    # re-add via an override if steamWithMillennium supports it.
+    package = pkgs.steamWithMillennium;
   };
 }
