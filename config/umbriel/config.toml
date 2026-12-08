@@ -103,25 +103,25 @@ enabled = true
 duration_ms = 250
 curve = "easeout"
 
-# Window open: pop in with a little spring.
+# Window open: pop in from small with a big bouncy overshoot.
 [animation.windows_in]
 enabled = true
 style = "popin"
-scale = 0.8
-curve = "spring:1,900"
+scale = 0.5
+curve = "spring:0.45,420"
 
-# Window close: shrink + fade.
+# Window close: shrink + fade with a light bounce.
 [animation.windows_out]
 enabled = true
 style = "popin"
-scale = 0.85
-curve = "spring:1,1400"
+scale = 0.7
+curve = "spring:0.6,700"
 
-# Workspace switch: slide.
+# Workspace switch: slide with a springy overshoot.
 [animation.workspaces]
 enabled = true
 style = "slide"
-curve = "spring:1,800"
+curve = "spring:0.55,380"
 
 # Noctalia animates its own surfaces; compositor animations on top glitch.
 [animation.layers]
