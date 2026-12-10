@@ -230,6 +230,7 @@
     mailspring
     #unstable.concord-tui
     unstable.karere
+    unstable.discord
 
     # -- Notes & office ----------------------------------------------
 
