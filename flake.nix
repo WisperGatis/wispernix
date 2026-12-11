@@ -13,10 +13,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #tidemail = {
-    # url = "github:allisonhere/tidemail";
-    # inputs.nixpkgs.follows = "nixpkgs";
-    #};
+    tidemail = {
+      url = "github:allisonhere/tidemail";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     artcraft = {
       url = "github:devitek/artcraft-nixos";

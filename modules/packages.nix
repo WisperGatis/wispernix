@@ -46,6 +46,7 @@
     eza
     htop
     unstable.ripgrep
+    pkgs.tidemail
 
     # -- Editors -----------------------------------------------------
 

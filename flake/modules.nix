@@ -55,7 +55,7 @@
     # Very stupid if it works.
     inputs.OCCT.overlays.default
     inputs.artcraft.overlays.default
-
+    inputs.tidemail.overlays.default
     inputs.helium-browser.overlays.default
     #nix-cachyos-kernel.overlays.pinned
     inputs.opera-flake.overlays.default
