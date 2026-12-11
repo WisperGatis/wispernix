@@ -99,7 +99,17 @@
   # QT_QPA_PLATFORMTHEME via environment.sessionVariables entrait en
   # conflit direct avec ça une fois réinjecté dans environment.variables
   # (même priorité). On retire ce réglage et on laisse le défaut cosmic.
+  # `cargo install` : cargo appelle `rustc -vV` via le PATH. Un
+  # sessionVariables.PATH = "$HOME/.cargo/bin:$PATH" n'est pas développé par
+  # pam_env (PATH écrasé / rustc introuvable selon la session), et rustup
+  # (shims cargo/rustc sans toolchain) masque le rustc de nixpkgs.
+  # → on pointe cargo explicitement vers le rustc Nix (RUSTC) et on ajoute
+  #   ~/.cargo/bin au PATH via extraInit (shell, donc $PATH bien développé).
   environment.sessionVariables = {
-    PATH = "$HOME/.cargo/bin:$PATH";
+    RUSTC = "${pkgs.rustc}/bin/rustc";
+    RUSTDOC = "${pkgs.rustc}/bin/rustdoc";
   };
+  environment.extraInit = ''
+    export PATH="$HOME/.cargo/bin:$PATH"
+  '';
 }

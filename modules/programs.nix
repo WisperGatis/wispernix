@@ -14,6 +14,8 @@
 
   programs.nix-ld = {
     enable = true;
+    # Libs dynamiques pour les binaires précompilés / build.rs de `cargo install`
+    libraries = with pkgs; [ openssl zlib stdenv.cc.cc.lib curl libgit2 ];
   };
 
   programs.appimage.enable = true;

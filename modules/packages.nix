@@ -79,7 +79,8 @@
     cargo
     clippy
     rustfmt
-    rustup
+    openssl
+    openssl.dev
     python3
     python3Packages.ply
     uv
