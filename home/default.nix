@@ -48,6 +48,7 @@ let
     Syndy_crystal_wave = mkCursorTheme "Syndy_crystal_wave";
     scarlet_goddeath = mkCursorTheme "scarlet_goddeath";
     liberalio = mkCursorTheme "liberalio";
+    himari = mkCursorTheme "himari";
 
     #liberalio_test = mkCursorTheme "liberalio_test";
 
