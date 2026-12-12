@@ -126,6 +126,12 @@
     };
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
+    # Ratty : terminal GPU avec module Home Manager (programs.ratty).
+    ratty = {
+      url = "github:orhun/ratty";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     
