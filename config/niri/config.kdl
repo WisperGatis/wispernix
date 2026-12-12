@@ -44,32 +44,32 @@ layout {
   }
 }
 
-// Animations: same springs as Umbriel's config (config/umbriel/config.toml).
+// Animations: softened versions of Umbriel springs (config/umbriel/config.toml).
 // Umbriel's "popin" scale on open/close is not available in niri's built-in
 // animations, so windows fade + scale with the same bounce.
 animations {
-  // Window open: bouncy overshoot (Umbriel windows_in: spring 0.45 / 420).
+  // Window open: softer bounce (Umbriel windows_in is 0.45 / 420).
   window-open {
-    spring damping-ratio=0.45 stiffness=420 epsilon=0.0001
+    spring damping-ratio=0.6 stiffness=420 epsilon=0.0001
   }
 
-  // Window close: light bounce (Umbriel windows_out: spring 0.6 / 700).
+  // Window close: light bounce (Umbriel windows_out is 0.6 / 700).
   window-close {
-    spring damping-ratio=0.6 stiffness=700 epsilon=0.0001
+    spring damping-ratio=0.75 stiffness=700 epsilon=0.0001
   }
 
-  // Workspace switch: springy slide (Umbriel workspaces: spring 0.55 / 380).
+  // Workspace switch: softer slide (Umbriel workspaces is 0.55 / 380).
   workspace-switch {
-    spring damping-ratio=0.55 stiffness=380 epsilon=0.0001
+    spring damping-ratio=0.7 stiffness=380 epsilon=0.0001
   }
 
   // Column/window moves and focus scrolling: same bounce as workspaces.
   horizontal-view-movement {
-    spring damping-ratio=0.55 stiffness=380 epsilon=0.0001
+    spring damping-ratio=0.7 stiffness=380 epsilon=0.0001
   }
 
   window-movement {
-    spring damping-ratio=0.55 stiffness=380 epsilon=0.0001
+    spring damping-ratio=0.7 stiffness=380 epsilon=0.0001
   }
 
   // Resizes: no easing node in this niri version, so use a gentle spring.
