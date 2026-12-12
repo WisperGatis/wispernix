@@ -248,6 +248,21 @@
         "type": "github"
       }
     },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1780532242,
+        "narHash": "sha256-D+BsdpxmtUwtqGoY0IXPhHgTlmqgcZKCEo1oMyn7ep0=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "59a82a1222dd3b2080b5cc52a1a2e8d5f1b77f37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -939,6 +954,27 @@
         "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
+    "ratty": {
+      "inputs": {
+        "crane": "crane_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791721804,
+        "narHash": "sha256-oCz5PWfESX6eDNkMnbLsMHsOlyxAn/sjhxwN8qZ5s+s=",
+        "owner": "orhun",
+        "repo": "ratty",
+        "rev": "273de94a11753a2cde8848e9a421457f07bce862",
+        "type": "github"
+      },
+      "original": {
+        "owner": "orhun",
+        "repo": "ratty",
+        "type": "github"
+      }
+    },
     "rhun-nix": {
       "inputs": {
         "flake-utils": "flake-utils_5",
@@ -985,6 +1021,7 @@
         "obscura-vpn": "obscura-vpn",
         "opera-flake": "opera-flake",
         "quickemu": "quickemu",
+        "ratty": "ratty",
         "rhun-nix": "rhun-nix",
         "simple-wallpaper-engine": "simple-wallpaper-engine",
         "spicetify-nix": "spicetify-nix",

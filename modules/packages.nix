@@ -26,7 +26,6 @@
     alacritty
     rio
     foot
-    ratty
 
     # -- Shell & CLI tools -------------------------------------------
 

@@ -59,6 +59,80 @@
     };
   };
 
+  # Ratty : module Home Manager du flake orhun/ratty (installe le paquet + ratty.toml).
+  # Pas de Noctalia ici : palette Kanagawa Paper (variante Ink) en dur.
+  programs.ratty = {
+    enable = true;
+
+    settings = {
+      window = {
+        width = 960;
+        height = 620;
+        opacity = 0.90;
+      };
+
+      terminal = {
+        default_cols = 104;
+        default_rows = 32;
+        scrollback = 10000;
+        mouse_scroll_lines = 3;
+      };
+
+      shell.program = "fish";
+
+      font = {
+        family = "JetBrainsMono Nerd Font";
+        style = "Regular";
+        size = 12;
+      };
+
+      # Curseur : le rat 3D de Ratty, valeurs par défaut du projet.
+      cursor = {
+        model = {
+          path = "CairoSpinyMouse.obj";
+          scale_factor = 6.0;
+          brightness = 0.5;
+          x_offset = 0.5;
+          plane_offset = 18.0;
+          visible = true;
+        };
+        animation = {
+          spin_speed = 1.4;
+          bob_speed = 2.2;
+          bob_amplitude = 0.08;
+        };
+      };
+
+      theme = {
+        foreground = "#C8C093"; # oldWhite
+        background = "#181820"; # sumiInk1
+        cursor = "#7E9CD8";     # crystalBlue
+
+        normal = {
+          black = "#16161D";   # sumiInk0
+          red = "#C34043";     # autumnRed
+          green = "#76946A";   # autumnGreen
+          yellow = "#DCA561";  # autumnYellow
+          blue = "#7E9CD8";    # crystalBlue
+          magenta = "#957FB8"; # oniViolet
+          cyan = "#6A9589";    # waveAqua1
+          white = "#C8C093";   # oldWhite
+        };
+
+        bright = {
+          black = "#727169";   # fujiGray
+          red = "#E82424";     # samuraiRed
+          green = "#98BB6C";   # springGreen
+          yellow = "#E6C384";  # carpYellow
+          blue = "#7FB4CA";    # springBlue
+          magenta = "#938AA9"; # springViolet1
+          cyan = "#7AA89F";    # waveAqua2
+          white = "#DCD7BA";   # fujiWhite
+        };
+      };
+    };
+  };
+
   # WezTerm : paquet + config Lua brute (pas de module programs.wezterm,
   # pour ne dépendre d'aucune option spécifique de Home Manager).
   home.packages = [ pkgs.wezterm ];

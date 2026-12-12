@@ -67,6 +67,7 @@ in
   imports = [
     inputs.spicetify-nix.homeManagerModules.spicetify
     inputs.simple-wallpaper-engine.homeManagerModules.default
+    inputs.ratty.homeManagerModules.default
 
     ./packages.nix
     ./fastfetch.nix
