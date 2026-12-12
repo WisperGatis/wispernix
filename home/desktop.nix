@@ -26,13 +26,13 @@
         printf '%s' "$ws" \
           | jq -r '.. | objects | select(has("index") and has("output")) | "\(.index) \(.output)"' \
           | while read -r idx out; do
-              umbriel msg workspace-switch "$idx" --output "$out"
+              umbriel msg workspace-switch --index "$idx" --output "$out"
               umbriel msg workspace-set-layout "$next"
             done
 
         if [ -n "$focus" ]; then
           read -r fidx fout <<< "$focus"
-          umbriel msg workspace-switch "$fidx" --output "$fout"
+          umbriel msg workspace-switch --index "$fidx" --output "$fout"
         fi
 
         printf '%s\n' "$next" > "$state"
