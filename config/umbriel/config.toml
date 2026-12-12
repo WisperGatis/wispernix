@@ -282,9 +282,21 @@ shader = "/home/wisp/.config/umbriel/effects/vignette.glsl"
 kind = "screen"
 shader = "/home/wisp/.config/umbriel/effects/crt.glsl"
 
+[effects.preset.chromatic]
+kind = "screen"
+shader = "/home/wisp/.config/umbriel/effects/chromatic.glsl"
+
+[effects.preset.nightlight]
+kind = "screen"
+shader = "/home/wisp/.config/umbriel/effects/nightlight.glsl"
+
+[effects.preset.saturate]
+kind = "screen"
+shader = "/home/wisp/.config/umbriel/effects/saturate.glsl"
+
 [effects.pool.ecran]
 kind = "screen"
-choose = ["vibrance", "grayscale", "sepia", "invert", "contrast", "vignette", "crt"]
+choose = ["vibrance", "grayscale", "sepia", "invert", "contrast", "vignette", "crt", "chromatic", "nightlight", "saturate"]
 selection = "round_robin"
 
 #############
