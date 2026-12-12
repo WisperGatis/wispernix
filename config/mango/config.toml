@@ -107,7 +107,7 @@ source = ["/home/wisp/.config/mango/noctalia.conf"]
 
 # Curseur Rio
  "XCURSOR_PATH" = "/usr/share/icons:/home/wisp/.local/share/icons"
- "XCURSOR_THEME" = "Rio"
+ "XCURSOR_THEME" = "himari"
  "XCURSOR_SIZE" = "24"
 
 
