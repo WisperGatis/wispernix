@@ -86,8 +86,22 @@
         size = 12;
       };
 
-      # Curseur : même sobriété que les autres terminaux (pas de modèle 3D).
-      cursor.model.visible = false;
+      # Curseur : le rat 3D de Ratty, valeurs par défaut du projet.
+      cursor = {
+        model = {
+          path = "CairoSpinyMouse.obj";
+          scale_factor = 6.0;
+          brightness = 0.5;
+          x_offset = 0.5;
+          plane_offset = 18.0;
+          visible = true;
+        };
+        animation = {
+          spin_speed = 1.4;
+          bob_speed = 2.2;
+          bob_amplitude = 0.08;
+        };
+      };
 
       theme = {
         foreground = "#C8C093"; # oldWhite
