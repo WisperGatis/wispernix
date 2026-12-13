@@ -9,8 +9,18 @@
 
   #boot.kernelPackages = pkgs.linuxPackages_cachyos-bore;
 
-  # To uncomment and comment the above block to enable Zen kernel
-  #boot.kernelPackages = pkgs.linuxPackages_zen;
+  # Zen kernel, picked from the Limine menu.
+  specialisation.zen.configuration = {
+    boot.kernelPackages = pkgs.linuxPackages_zen;
+  };
+
+  # CachyOS EAC-compatible kernel (experimental, from nix-cachyos-kernel).
+  # Needs Secure Boot, TPM 2.0, IOMMU and kernel lockdown to be trusted by EAC.
+  # Selectable from the Limine menu; the default entry stays unaffected.
+  specialisation.cachyos-eac.configuration = {
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+  };
+
   # Adding a lts just in case.
   # boot.kernelPackages = pkgs.linuxPackages_6_6;
 

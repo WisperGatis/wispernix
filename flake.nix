@@ -165,7 +165,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # CachyOS kernels, including the experimental EAC-compatible one.
+    # Don't override its nixpkgs input, per upstream docs.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = inputs@{ self, nixpkgs, ... }:

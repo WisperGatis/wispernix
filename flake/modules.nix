@@ -57,7 +57,8 @@
     inputs.artcraft.overlays.default
     inputs.tidemail.overlays.default
     inputs.helium-browser.overlays.default
-    #nix-cachyos-kernel.overlays.pinned
+    # Provides pkgs.cachyosKernels.* (binary-cache friendly).
+    inputs.nix-cachyos-kernel.overlays.pinned
     inputs.opera-flake.overlays.default
     # Twintail launcher: pnpm deps need fetcherVersion 4 to build.
     (final: prev: {
