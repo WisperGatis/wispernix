@@ -33,7 +33,16 @@
     enable = true;
     efiSupport = true;
     maxGenerations = 10;
+    # Signs the Limine EFI binary with sbctl keys.
+    # Before rebuilding, create and enroll keys:
+    #   sudo sbctl create-keys
+    #   sudo sbctl enroll-keys --microsoft
+    # and put the firmware in Setup Mode if needed.
+    # Note: this signs Limine only, not kernels.
+    secureBoot.enable = true;
   };
+  # Provides the sbctl CLI for key management.
+  environment.systemPackages = [ pkgs.sbctl ];
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 5;
 }
