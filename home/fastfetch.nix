@@ -45,6 +45,14 @@ let
       { type = "locale"; key = "locale"; }
       { type = "theme"; key = "theme"; }
       "separator"
+      # Hardware box: motherboard/host, CPU, GPU, memory, disk, displays.
+      { type = "host"; key = "host"; }
+      { type = "cpu"; key = "cpu"; }
+      { type = "gpu"; key = "gpu"; }
+      { type = "memory"; key = "memory"; }
+      { type = "disk"; key = "disk"; }
+      { type = "display"; key = "display"; }
+      "separator"
       "colors"
     ];
   };
@@ -64,8 +72,15 @@ in
 
   home.activation.fastfetchConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     fastfetch_config="$HOME/.config/fastfetch/config.jsonc"
-    if [ ! -e "$fastfetch_config" ] || [ -L "$fastfetch_config" ]; then
+    # Also re-seed when the Nix settings changed since the last activation
+    # (tracked by a marker holding the seed's store path), so new modules
+    # reach machines whose config.jsonc already exists.
+    fastfetch_marker="$HOME/.config/fastfetch/.nix-seed"
+    if [ ! -e "$fastfetch_config" ] || [ -L "$fastfetch_config" ] \
+      || [ "$(cat "$fastfetch_marker" 2>/dev/null)" != "${seed}" ]; then
       run install -D -m 644 ${seed} "$fastfetch_config"
+      run install -D -m 644 /dev/null "$fastfetch_marker"
+      echo "${seed}" > "$fastfetch_marker"
     fi
   '';
 }
