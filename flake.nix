@@ -18,6 +18,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    beer = {
+      url = "git+https://git.notashelf.dev/notashelf/beer";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     artcraft = {
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
