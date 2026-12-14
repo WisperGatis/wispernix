@@ -44,6 +44,13 @@ let
       }
       { type = "locale"; key = "locale"; }
       { type = "theme"; key = "theme"; }
+      # Hardware details: motherboard/host, CPU, GPU, memory, disk, displays.
+      { type = "host"; key = "host"; }
+      { type = "cpu"; key = "cpu"; }
+      { type = "gpu"; key = "gpu"; }
+      { type = "memory"; key = "memory"; }
+      { type = "disk"; key = "disk"; }
+      { type = "display"; key = "display"; }
       "separator"
       "colors"
     ];
