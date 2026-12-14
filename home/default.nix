@@ -49,6 +49,7 @@ let
     scarlet_goddeath = mkCursorTheme "scarlet_goddeath";
     liberalio = mkCursorTheme "liberalio";
     himari = mkCursorTheme "himari";
+    dorothy = mkCursorTheme "doroth";
 
     #liberalio_test = mkCursorTheme "liberalio_test";
 
