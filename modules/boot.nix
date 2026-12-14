@@ -21,8 +21,8 @@
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-eac;
   };
 
-  # Adding a lts just in case.
-  # boot.kernelPackages = pkgs.linuxPackages_6_6;
+  # Default kernel: latest LTS (6.18). mkDefault so the specialisations above still override it.
+  boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_18;
 
   # Mesa git integration.
   #chaotic.mesa-git.enable = true;
