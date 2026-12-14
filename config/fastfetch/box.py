@@ -6,9 +6,10 @@ Usage: box.py <logo.txt> <config.jsonc> <fastfetch-binary> [noctalia-theme.jsonc
 The logo uses $1 placeholders, filled from the Noctalia theme's logo.color.1,
 so the emblem follows matugen/Noctalia colors.
 
-Layout (same as the reference): the category keys (icon + name) sit inside a
-square box, their values are printed to the right of the box. The palette
-row gets its own small box labelled "colors".
+Layout: fastfetch's output is split at each separator line into groups, and
+each group becomes its own rounded box (software, then hardware, then the
+palette box labelled "colors"). The keys (icon + name) sit inside the box,
+their values are printed to the right of it.
 
 fastfetch's config sets display.separator to U+2063 (an invisible separator),
 which lets this script split each line into key and value.
@@ -66,23 +67,37 @@ def trim_blank(lines):
     return lines
 
 
-def to_items(lines, palette_label=None):
-    """Turn raw fastfetch lines into (key, value) pairs; blank lines stay blank."""
+def group_items(lines):
+    """Turn one group of raw fastfetch lines into (key, value) pairs.
+
+    Blank lines are dropped. Palette rows have no key, so only the first one
+    is kept, labelled "colors"; fastfetch prints the palette as two rows and
+    the reference shows one row of dots.
+    """
     items = []
-    labelled = False
+    palette_rows = 0
     for line in lines:
         if KEY_VALUE_MARK in line:
             key, value = line.split(KEY_VALUE_MARK, 1)
             items.append((key, value))
-        elif not ANSI.sub("", line):
-            # A true blank line (the fastfetch "break" module).
-            items.append(("", ""))
-        else:
-            # Palette rows have no key. Only the first one gets the label, so
-            # the two palette rows share one "colors" entry.
-            items.append((palette_label if palette_label and not labelled else "", dotify(line)))
-            labelled = True
+        elif ANSI.sub("", line):
+            palette_rows += 1
+            if palette_rows == 1:
+                items.append((COLORS_LABEL, dotify(line)))
     return items
+
+
+def split_groups(raw):
+    """Split fastfetch output at separator lines into trimmed, non-empty groups."""
+    groups, current = [], []
+    for line in raw:
+        if SEPARATOR_LINE.match(ANSI.sub("", line).strip()):
+            groups.append(current)
+            current = []
+        else:
+            current.append(line)
+    groups.append(current)
+    return [g for g in (trim_blank(g) for g in groups) if g]
 
 
 def frame_row(content, key_width, value=""):
@@ -90,17 +105,14 @@ def frame_row(content, key_width, value=""):
     return ("│ " + content + pad + " │", value)
 
 
-def single_box(top_items, bottom_items, key_width):
-    """One rounded box holding the keys, a divider, then the palette row.
+def box_rows(items, key_width):
+    """One rounded box around a group's keys.
 
     Returns (box_part, value_part) pairs; values sit outside the box.
     """
     width = key_width + 2
     rows = [("╭" + "─" * width + "╮", "")]
-    rows += [frame_row(key, key_width, value) for key, value in top_items]
-    if bottom_items:
-        rows.append(("├" + "─" * width + "┤", ""))
-        rows += [frame_row(key, key_width, value) for key, value in bottom_items]
+    rows += [frame_row(key, key_width, value) for key, value in items]
     rows.append(("╰" + "─" * width + "╯", ""))
     return rows
 
@@ -115,23 +127,15 @@ def main():
         capture_output=True, text=True, check=True,
     ).stdout.splitlines()
 
-    sep = next((i for i, l in enumerate(raw) if SEPARATOR_LINE.match(ANSI.sub("", l).strip())), None)
-    if sep is None:
-        top, bottom = raw, []
-    else:
-        top, bottom = raw[:sep], raw[sep + 1:]
-    top = trim_blank(top)
-    bottom = trim_blank(bottom)
+    # One box per group; all boxes share one key width so the edges line up.
+    groups = [items for items in (group_items(g) for g in split_groups(raw)) if items]
+    key_width = max([vis(k) for items in groups for k, _ in items if k] or [0])
 
-    # Blank lines are not drawn inside the box, so the rows stay packed.
-    top_items = [i for i in to_items(top) if i != ("", "")]
-    # fastfetch prints the palette as two rows (normal and bright); the
-    # reference shows one row of dots, so only the first row is used.
-    bottom_items = [i for i in to_items(bottom, palette_label=COLORS_LABEL) if i != ("", "")][:1]
-
-    key_width = max([vis(k) for k, _ in top_items + bottom_items if k] or [0])
-
-    rows = single_box(top_items, bottom_items, key_width)
+    rows = []
+    for n, items in enumerate(groups):
+        if n:
+            rows.append(("", ""))  # gap between boxes
+        rows += box_rows(items, key_width)
 
     with open(logo_path, encoding="utf-8") as f:
         logo = f.read().rstrip("\n").split("\n")
