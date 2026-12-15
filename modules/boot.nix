@@ -33,6 +33,12 @@
     enable = true;
     efiSupport = true;
     maxGenerations = 10;
+    style = {
+      # Original gradient PNG (see assets/limine/wallpaper.png); swap the file to change it.
+      wallpapers = [ ../assets/limine/wallpaper.png ];
+      # Only used when wallpaperStyle is "centered"; matches the bottom of the gradient.
+      backdrop = "080914";
+    };
   };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 5;
