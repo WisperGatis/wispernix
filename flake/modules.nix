@@ -18,6 +18,7 @@
     inputs.codex-desktop-linux.nixosModules.default
     inputs.claude-desktop.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
+    inputs.waterfox.nixosModules.default
   ];
 
   services.obscura.enable = true;
@@ -182,6 +183,11 @@
   programs.helium = {
     enable = true;
     flags = [ "--ozone-platform-hint=auto" ];
+  };
+
+  programs.waterfox = {
+    enable = true;
+    plasmaIntegration = true;
   };
 
   environment.systemPackages = [

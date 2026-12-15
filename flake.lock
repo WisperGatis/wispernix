@@ -642,11 +642,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797305258,
-        "narHash": "sha256-KO6E5WqkmuJ3CYdWOVSrdi/L/8O/fPYkb+o/DJPwRLk=",
+        "lastModified": 1797357338,
+        "narHash": "sha256-ujB5qyNpUVEitjD7uOpyvggXGQMEw/bHs8L7iGorIBQ=",
         "ref": "refs/heads/main",
-        "rev": "366d4cc51e910769734b52ab1fa7cd88e58f8ba1",
-        "revCount": 750,
+        "rev": "d13ad929d1667dac562e657e38cfa02c03fdad35",
+        "revCount": 752,
         "type": "git",
         "url": "https://github.com/noctalia-dev/luciole"
       },
@@ -686,11 +686,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1797312243,
-        "narHash": "sha256-h750bavpUbn1/vgMkkmJuiEGrsJB2sLf6Mm+DRTYn7c=",
+        "lastModified": 1797349547,
+        "narHash": "sha256-amzSHJNFEciaDl6ud9W+IeJT2vO2T0Itt+kSRlcqzTc=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "02163ca55e894147036abd20132a35224784a942",
+        "rev": "41a7b84c9722324c2b4ffa5f02fdd326f3e01729",
         "type": "github"
       },
       "original": {
@@ -790,22 +790,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixpkgs-stable": {
-      "locked": {
-        "lastModified": 1735563628,
-        "narHash": "sha256-OnSAY7XDSx7CtDoqNh8jwVwh4xNL/2HaJxGjryLWzX8=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "b134951a4c9f3c995fd7be05f3243f8ecd65d798",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-24.05",
-        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -945,11 +929,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797266745,
-        "narHash": "sha256-NZYIlTZcO6xKtGzzVaUQIg4oS7UyZ+aA7Yf1aXy9p50=",
+        "lastModified": 1797357516,
+        "narHash": "sha256-+9cSAWUtV3pFKRan2hO9pFiACOuPdihXYFqUUzWiClI=",
         "owner": "noctalia-dev",
         "repo": "noctalia-shell",
-        "rev": "ff89abd23aac80dfcfb2526b8741d066259fb17e",
+        "rev": "193d8644a0b03c85dca39f66d760c0a38422e0ee",
         "type": "github"
       },
       "original": {
@@ -1387,21 +1371,6 @@
         "type": "github"
       }
     },
-    "systems_9": {
-      "locked": {
-        "lastModified": 1689347949,
-        "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
-        "owner": "nix-systems",
-        "repo": "default-linux",
-        "rev": "31732fcf5e8fea42e59c2488ad31a0e651500f68",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default-linux",
-        "type": "github"
-      }
-    },
     "tidemail": {
       "inputs": {
         "nixpkgs": [
@@ -1409,11 +1378,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797344394,
-        "narHash": "sha256-T69Vl5DibeA6D/dxFjw0EYpL9bif5tM/yic814ethYM=",
+        "lastModified": 1797348860,
+        "narHash": "sha256-ULfSTU0NgzZa5S5Guc9YEsxLfGtcND7rDEQLo//gpeI=",
         "owner": "allisonhere",
         "repo": "tidemail",
-        "rev": "59f0eb767538979b6808e7d2224285cd9aa6ae56",
+        "rev": "18476bf2ba7fca75c162d1209c9c9ccddb061618",
         "type": "github"
       },
       "original": {
@@ -1464,21 +1433,19 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "nixpkgs-stable": "nixpkgs-stable",
-        "systems": "systems_9"
+        ]
       },
       "locked": {
-        "lastModified": 1743305654,
-        "narHash": "sha256-Q7dORb7b3avbY1TcD5/Jfe3kBdUQweSzlrBFZjV2hRI=",
-        "owner": "sammypanda",
-        "repo": "nixos-waterfox",
-        "rev": "5662916f36192d581b563f401462606231871aa5",
+        "lastModified": 1796828403,
+        "narHash": "sha256-X+FFQKbOCNpfTUeOQ9r2JsquzEulU803R8lo1yFVWaw=",
+        "owner": "KY0000l",
+        "repo": "waterfox-Nixos-Nix",
+        "rev": "0804c040d1c7ce9b616206d60bc32c011acc876a",
         "type": "github"
       },
       "original": {
-        "owner": "sammypanda",
-        "repo": "nixos-waterfox",
+        "owner": "KY0000l",
+        "repo": "waterfox-Nixos-Nix",
         "type": "github"
       }
     },
