@@ -1,13 +1,14 @@
 { config, pkgs, lib, inputs, ... }:
 {
   # Kernels
-  # The spec ones are from Lantian which is down due to security concern so we fetch it from chaotic.
+  # CachyOS BORE kernel from nix-cachyos-kernel, so it is substituted from the
+  # binary cache. The chaotic overlay's linuxPackages_cachyos-bore was compiled
+  # from source because chaotic's cache is disabled (see flake/modules.nix).
   specialisation.cachyos.configuration = {
-    #boot.kernelPackages =  
-     boot.kernelPackages = pkgs.linuxPackages_cachyos-bore;
+     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
   };
 
-  #boot.kernelPackages = pkgs.linuxPackages_cachyos-bore;
+  #boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
 
   # Zen kernel, picked from the Limine menu.
   specialisation.zen.configuration = {
