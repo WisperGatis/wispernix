@@ -39,8 +39,8 @@
       wallpapers = [ ../assets/limine/wallpaper.png ];
       # Keep the artwork's proportions instead of stretching it to the screen.
       wallpaperStyle = "centered";
-      # Fills the area around the centered image; matches the bottom edge of the artwork.
-      backdrop = "A1A195";
+      # Fills the area around the centered image.
+      backdrop = "080914";
     };
   };
   boot.loader.efi.canTouchEfiVariables = true;
