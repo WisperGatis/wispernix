@@ -2,9 +2,8 @@
 {
   programs.steam = {
     enable = true;
-    # Millennium now comes from nixpkgs (upstream removed its own flake).
-    # Previously: extraArgs = "-system-composer -cef-disable-gpu-compositing";
-    # re-add via an override if steamWithMillennium supports it.
-    package = pkgs.steamWithMillennium;
+    # Millennium 3.6.3 is what nixpkgs-27.05 (the main pin) ships. nixpkgs-unstable
+    # ships 3.7.0, so take the Steam wrapper from unstable.
+    package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.steamWithMillennium;
   };
 }
