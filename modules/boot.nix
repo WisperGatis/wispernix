@@ -34,6 +34,14 @@
     enable = true;
     efiSupport = true;
     maxGenerations = 10;
+    style = {
+      # Artwork PNG (see assets/limine/wallpaper.png); swap the file to change it.
+      wallpapers = [ ../assets/limine/wallpaper.png ];
+      # Keep the artwork's proportions instead of stretching it to the screen.
+      wallpaperStyle = "centered";
+      # Fills the area around the centered image.
+      backdrop = "080914";
+    };
   };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 5;
