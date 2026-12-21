@@ -4,8 +4,12 @@
   # CachyOS BORE kernel from nix-cachyos-kernel, so it is substituted from the
   # binary cache. The chaotic overlay's linuxPackages_cachyos-bore was compiled
   # from source because chaotic's cache is disabled (see flake/modules.nix).
+  # IOMMU is built into the CachyOS kernels but stays off until enabled on the
+  # command line. This CPU is Intel (kvm-intel), so use intel_iommu. iommu=pt
+  # keeps host-device DMA unchanged and only isolates passthrough devices.
   specialisation.cachyos.configuration = {
      boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
+     boot.kernelParams = [ "intel_iommu=on" "iommu=pt" ];
   };
 
   #boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
@@ -20,6 +24,7 @@
   # Selectable from the Limine menu; the default entry stays unaffected.
   specialisation.cachyos-eac.configuration = {
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+    boot.kernelParams = [ "intel_iommu=on" "iommu=pt" ];
   };
 
   # Adding a lts just in case.
