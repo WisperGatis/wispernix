@@ -18,6 +18,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    grok-build-nix = {
+      url = "github:gesop0n/grok-build-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     beer = {
       url = "git+https://git.notashelf.dev/notashelf/beer";
       inputs.nixpkgs.follows = "nixpkgs";
