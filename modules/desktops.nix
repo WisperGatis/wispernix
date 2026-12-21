@@ -23,6 +23,11 @@
     enableGnomeKeyring = true;
     kwallet.enable = false;
   };
+  # Plasma 6 turns on pam_kwallet for the `login` and `kde` PAM services, which
+  # auto-unlocks the wallet at every KDE login. Force it off so KWallet never
+  # gets unlocked by PAM (mkForce needed: plasma6 sets these to true).
+  security.pam.services.login.kwallet.enable = lib.mkForce false;
+  security.pam.services.kde.kwallet.enable = lib.mkForce false;
 
   services.desktopManager.plasma6.enable = true;
   services.desktopManager.budgie.enable = true;
