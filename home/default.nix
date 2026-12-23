@@ -91,6 +91,12 @@ in
   programs.home-manager.enable = true;
   programs.simple-wallpaper-engine.enable = true;
 
+  # KWallet off for this user: no wallet to create, unlock or prompt for.
+  xdg.configFile."kwalletrc".text = ''
+    [Wallet]
+    Enabled=false
+  '';
+
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/.npm-global/bin"
