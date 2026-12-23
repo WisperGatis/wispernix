@@ -80,7 +80,7 @@ tag_num = 10
 exec_once = [
     "noctalia",
     "/home/wisp/.local/bin/polkit-gnome-agent",
-    'gsettings set org.gnome.desktop.interface cursor-theme "Rio"',
+    'gsettings set org.gnome.desktop.interface cursor-theme "himari"',
     "gsettings set org.gnome.desktop.interface cursor-size 24",
     "wl-paste --type text --watch cliphist store",
     "wl-paste --type image --watch cliphist store"
@@ -106,9 +106,9 @@ source = ["/home/wisp/.config/mango/noctalia.conf"]
 [env]
 
 # Curseur Rio
- "XCURSOR_PATH" = "/usr/share/icons:/home/wisp/.local/share/icons"
- "XCURSOR_THEME" = "himari"
- "XCURSOR_SIZE" = "24"
+"XCURSOR_PATH" = "/usr/share/icons:/home/wisp/.local/share/icons"
+"XCURSOR_THEME" = "himari"
+"XCURSOR_SIZE" = "24"
 
 
 ###########
