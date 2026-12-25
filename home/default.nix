@@ -80,6 +80,7 @@ in
     ./obsidian.nix
     ./apps.nix
     ./desktop.nix
+    ./driftwm.nix
     ./hyprland.nix
     ./waybar.nix
   ];
