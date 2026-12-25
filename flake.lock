@@ -10,11 +10,11 @@
         "std": "std"
       },
       "locked": {
-        "lastModified": 1798106476,
-        "narHash": "sha256-w2TfIPJKpWmM715Fo1E5B1iBtRUu/jlYx6PKtYoipZg=",
+        "lastModified": 1798168461,
+        "narHash": "sha256-77cT90StMWHCkhc7QOAeiTXHTTg7EDMVfZVM6sZG3ag=",
         "owner": "Daaboulex",
         "repo": "OCCT-nix",
-        "rev": "a77f4145f83cebb68ad51d30bbd94641401f26b5",
+        "rev": "06d6b6b2d86398e6ca698f9a15de1d77e6a4c243",
         "type": "github"
       },
       "original": {
@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797809096,
-        "narHash": "sha256-Q7rv7SvbdzZRUkLvftaF4UaXhehMjH5YzcDtT3kuHEQ=",
+        "lastModified": 1798167918,
+        "narHash": "sha256-cq60LFQj1oHanEZhde0FiHyVrRACG+Ic8sgg5qtc+DQ=",
         "owner": "akitaonrails",
         "repo": "ai-usagebar",
-        "rev": "73882ed20556e87ce74e93a7fa7a0e69be17ab10",
+        "rev": "e7322e18c89c70eb6fea0624a5e82c7a454f7c57",
         "type": "github"
       },
       "original": {
@@ -1189,11 +1189,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798101024,
-        "narHash": "sha256-bCkzTGABRZlONfjtvP24DluRm/lU+wzYx95QQnMFBsc=",
+        "lastModified": 1798153845,
+        "narHash": "sha256-LsVhK+GDPdLe5lO1RHqtWh24FjTNQ++ortnJ8KMQomA=",
         "owner": "Daaboulex",
         "repo": "nix-packaging-standard",
-        "rev": "1be9a881d89e3ecb76cab74d5016130102308bf7",
+        "rev": "7e79b12a8257cb40ab10a48efc3849911ab7718b",
         "type": "github"
       },
       "original": {
