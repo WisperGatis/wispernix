@@ -2,6 +2,9 @@
 {
   security.polkit.enable = true;
 
+  # Entrée de session driftwm pour le login (module driftwm, voir home/driftwm.nix).
+  programs.driftwm.enable = true;
+
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
     description = "polkit-gnome-authentication-agent-1";
     wantedBy = [ "graphical-session.target" ];

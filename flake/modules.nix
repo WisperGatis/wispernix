@@ -6,6 +6,9 @@
     inputs.helium-browser.nixosModules.default
     inputs.mangowm.nixosModules.mango
 
+    # driftwm : session de login (programs.driftwm) à côté d'Umbriel.
+    inputs.driftwm.nixosModules.default
+
     # Stable chaotic.
     # Disabled while Chaotic's cache is rate limiting; builds fall back to source.
     #inputs.chaotic.nixosModules.nyx-cache
