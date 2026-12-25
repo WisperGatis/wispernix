@@ -27,7 +27,7 @@
       ];
 
       env = {
-        XCURSOR_THEME = "himari";
+        XCURSOR_THEME = "padoru";
         XCURSOR_SIZE = "24";
         QT_QPA_PLATFORMTHEME = "qt6ct";
       };
@@ -38,7 +38,7 @@
       };
 
       cursor = {
-        theme = "himari";
+        theme = "padoru";
         size = 24;
       };
 
