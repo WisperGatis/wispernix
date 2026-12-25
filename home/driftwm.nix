@@ -42,6 +42,13 @@
         size = 24;
       };
 
+      # Fond d'écran : même image que config/../assets/limine/wallpaper.png (fichier du projet
+      # limine-wallpaper-cropped.png, identique visuellement). "wallpaper" = image fixe, qui ne bouge pas avec le canvas.
+      background = {
+        type = "wallpaper";
+        path = "${../assets/limine/wallpaper.png}";
+      };
+
       # Umbriel [appearance] : bordures et coins. Opacité : 0.92 focus / 0.75 hors focus.
       decorations = {
         border_width = 3;
