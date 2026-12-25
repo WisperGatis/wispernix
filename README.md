@@ -20,7 +20,7 @@ Flakes 기반 NixOS 설정 저장소입니다. 시스템 모듈, 사용자 홈 �
 ## 주요 구성 요소
 
 - **데스크톱:** niri, sway, mango(mangowm), labwc
-- **셸과 UI:** dms(dux shell), caelestia shell, noctalia greeter
+- **셸과 UI:** dms(dux shell), noctalia greeter
 - **브라우저:** Helium, Zen, Waterfox 등 (`flake/modules.nix`와 `modules/`에서 설정)
 - **AI 도구:** Claude Desktop, Codex Desktop, Claude Code
 - **게임:** Steam 관련 모듈(Millennium), `modules/gaming.nix`
