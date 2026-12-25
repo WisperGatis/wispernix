@@ -62,17 +62,17 @@
         outer_gap = 10;
       };
 
-      # Umbriel [output.*] : DP-2 à gauche, DP-1 à droite (les deux en 1920x1080).
+      # Umbriel [output.*] : DP-2 à gauche, DP-1 à droite. driftwm veut un taux entier (143.98 -> 144).
       outputs = [
         {
           name = "DP-2";
-          mode = "1920x1080@143.981";
+          mode = "1920x1080@144";
           position = [ 0 0 ];
           scale = 1.0;
         }
         {
           name = "DP-1";
-          mode = "1920x1080@143.992";
+          mode = "1920x1080@144";
           position = [ 1920 0 ];
           scale = 1.0;
         }
