@@ -42,11 +42,10 @@
         size = 24;
       };
 
-      # Fond d'écran : assets/limine/wallpaper.png, la même image que limine-wallpaper-cropped.png
-      # du projet. "wallpaper" = image fixe, qui ne bouge pas avec le canvas.
+      # Fond d'écran : pas de fond driftwm. Noctalia dessine son propre fond d'écran (couche
+      # layer-shell) et suit ses réglages. "none" évite qu'un fond driftwm passe devant ou derrière.
       background = {
-        type = "wallpaper";
-        path = "${../assets/limine/wallpaper.png}";
+        type = "none";
       };
 
       # Umbriel [appearance] : bordures et coins. Opacité : 0.92 focus / 0.75 hors focus.
