@@ -147,6 +147,13 @@
       url = "github:orhun/ratty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # driftwm : compositeur Wayland en canvas infini, module Home Manager
+    # (wayland.windowManager.driftwm) utilisé par home/driftwm.nix.
+    driftwm = {
+      url = "github:malbiruk/driftwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     
