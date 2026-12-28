@@ -131,7 +131,7 @@
       buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
     }))
     unstable.herdr-desktop
-    pkgs.grok
+    #pkgs.grok
 
     # -- Compositors & window managers -------------------------------
 

@@ -56,7 +56,7 @@
 
   nixpkgs.overlays = [
     inputs.claude-code.overlays.default
-    inputs.grok-build-nix.overlays.default
+    #inputs.grok-build-nix.overlays.default
     # Very stupid if it works.
     inputs.OCCT.overlays.default
     inputs.artcraft.overlays.default
