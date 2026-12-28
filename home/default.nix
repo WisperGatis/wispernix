@@ -51,6 +51,7 @@ let
     himari = mkCursorTheme "himari";
     dorothy = mkCursorTheme "dorothy";
     padoru = mkCursorTheme "padoru";
+    scatt = mkCursorTheme "scatt";
 
     #liberalio_test = mkCursorTheme "liberalio_test";
 
