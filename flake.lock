@@ -10,11 +10,11 @@
         "std": "std"
       },
       "locked": {
-        "lastModified": 1798539713,
-        "narHash": "sha256-mPzABlHfIlhFdIw0h1x+6GFQ4l16HqrzM4DcvwZJCU0=",
+        "lastModified": 1798553913,
+        "narHash": "sha256-dNtzvarjJVv9/6HUpY2gN3mw7skjEZNbU4pHB4eBup8=",
         "owner": "Daaboulex",
         "repo": "OCCT-nix",
-        "rev": "203cabc118dab02242aa1746d86322e421d6f01a",
+        "rev": "acc191314af19e122b931e33789bcb79f02b5aae",
         "type": "github"
       },
       "original": {
@@ -574,11 +574,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798379587,
-        "narHash": "sha256-j0uGuRRORJIchOcBw1/06AR+0T2idoqSL1+RKg534Ok=",
+        "lastModified": 1798557078,
+        "narHash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c122f642a321c80f75ddc9d0748c347c5c77b03c",
+        "rev": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
         "type": "github"
       },
       "original": {
@@ -871,6 +871,22 @@
     },
     "nixpkgs_7": {
       "locked": {
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_8": {
+      "locked": {
         "lastModified": 1797189117,
         "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "nixos",
@@ -1082,6 +1098,7 @@
         "tidemail": "tidemail",
         "twintail": "twintail",
         "waterfox": "waterfox",
+        "winc": "winc",
         "zen-browser": "zen-browser"
       }
     },
@@ -1341,11 +1358,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798500816,
-        "narHash": "sha256-sZP9mzK8lDYjvQ+uNP24fEoEUpB8VTOj66u3gR0fvH4=",
+        "lastModified": 1798571854,
+        "narHash": "sha256-n5NA/CJi5EdsJ0+jSqS+aBOcbBC3nVlBIe2SzwycJBQ=",
         "owner": "allisonhere",
         "repo": "tidemail",
-        "rev": "5b143bc6c6506829ff8a9d22dab1969d42a7a944",
+        "rev": "d0caf63dd3183cc9caff3d45bd8d630a317a0a89",
         "type": "github"
       },
       "original": {
@@ -1412,10 +1429,24 @@
         "type": "github"
       }
     },
+    "winc": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "path": "./winc",
+        "type": "path"
+      },
+      "original": {
+        "path": "./winc",
+        "type": "path"
+      },
+      "parent": []
+    },
     "zen-browser": {
       "inputs": {
         "home-manager": "home-manager_3",
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_8"
       },
       "locked": {
         "lastModified": 1798444664,
