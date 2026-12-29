@@ -26,6 +26,9 @@
 
   services.obscura.enable = true;
 
+  # Winc code editor, built from source in ./winc.
+  environment.systemPackages = [ inputs.winc.packages.x86_64-linux.default ];
+
   #inputs.OCCT.overlays.default
   #environment.systemPackages = [ claude-code ];
 
