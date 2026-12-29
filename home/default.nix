@@ -67,16 +67,18 @@ let
 
   # Version hyprcursor du thème actif (Hyprland la lit via HYPRCURSOR_THEME).
   # XCursor -> dossier de travail (--extract) -> hyprcursor (--create).
-  # Le dossier de sortie porte le nom du thème, comme le cherche libhyprcursor.
-  activeHyprCursorPackage = pkgs.runCommand "${activeCursorTheme}-hyprcursor" {
+  # Nom distinct du thème XCursor : home.pointerCursor lie déjà
+  # ~/.local/share/icons/<activeCursorTheme>, et deux définitions se contrediraient.
+  activeHyprCursorName = "${activeCursorTheme}-hyprcursor";
+  activeHyprCursorPackage = pkgs.runCommand "${activeHyprCursorName}" {
     nativeBuildInputs = [ pkgs.hyprcursor pkgs.xcur2png ];
   } ''
     mkdir -p extract out "$out/share/icons"
     hyprcursor-util --extract ${activeCursorPackage}/share/icons/${activeCursorTheme} --output extract
     work=extract/extracted_${activeCursorTheme}
-    sed -i 's/^name = .*/name = ${activeCursorTheme}/' "$work/manifest.hl"
+    sed -i 's/^name = .*/name = ${activeHyprCursorName}/' "$work/manifest.hl"
     hyprcursor-util --create "$work" --output out
-    mv "out/theme_${activeCursorTheme}" "$out/share/icons/${activeCursorTheme}"
+    mv "out/theme_${activeHyprCursorName}" "$out/share/icons/${activeHyprCursorName}"
   '';
 
 in
@@ -125,12 +127,12 @@ in
     XCURSOR_SIZE = "24";
 
     # hyprcursor : Hyprland et les apps qui le lisent prennent le thème ici.
-    HYPRCURSOR_THEME = activeCursorTheme;
+    HYPRCURSOR_THEME = activeHyprCursorName;
   };
 
   # Installe le thème hyprcursor là où libhyprcursor le cherche (~/.local/share/icons/<nom>).
-  xdg.dataFile."icons/${activeCursorTheme}".source =
-    "${activeHyprCursorPackage}/share/icons/${activeCursorTheme}";
+  xdg.dataFile."icons/${activeHyprCursorName}".source =
+    "${activeHyprCursorPackage}/share/icons/${activeHyprCursorName}";
 
   # Pas de gestion GTK ici : Noctalia / Matugen s'en charge.
   home.pointerCursor = {
