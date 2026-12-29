@@ -23,6 +23,7 @@ let
     tokyo-night = { primary = "#7aa2f7"; on_primary = "#1a1b26"; surface = "#1a1b26"; on_surface = "#c0caf5"; surface_variant = "#292e42"; tertiary = "#9ece6a"; error = "#f7768e"; };
     solarized-dark = { primary = "#268bd2"; on_primary = "#002b36"; surface = "#002b36"; on_surface = "#839496"; surface_variant = "#073642"; tertiary = "#859900"; error = "#dc322f"; };
     kanagawa = { primary = "#7e9cd8"; on_primary = "#1f1f28"; surface = "#1f1f28"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#dca561"; error = "#c34043"; };
+    kanagawa-paper = { primary = "#7fb4ca"; on_primary = "#16161d"; surface = "#16161d"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#e6c384"; error = "#e82424"; };
   };
 
   waybarCss = p: ''
