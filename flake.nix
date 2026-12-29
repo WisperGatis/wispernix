@@ -5,6 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     obscura-vpn.url = "path:./obscura-vpn";
+    winc.url = "path:./winc";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     
     # The bad bad browser
