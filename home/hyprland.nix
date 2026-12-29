@@ -140,9 +140,9 @@ let
       }
       case "$choice" in
         Lock) hyprlock ;;
-        Log out) confirm "Log out" && hyprctl dispatch "hl.dsp.exit()" ;;
+        "Log out") confirm "Log out" && hyprctl dispatch "hl.dsp.exit()" ;;
         Reboot) confirm "Reboot" && systemctl reboot ;;
-        Shut down) confirm "Shut down" && systemctl poweroff ;;
+        "Shut down") confirm "Shut down" && systemctl poweroff ;;
       esac
     '';
   };
