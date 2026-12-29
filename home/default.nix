@@ -65,6 +65,20 @@ let
   activeCursorTheme = "remielle_black";
   activeCursorPackage = builtins.getAttr activeCursorTheme cursorThemes;
 
+  # Version hyprcursor du thème actif (Hyprland la lit via HYPRCURSOR_THEME).
+  # XCursor -> dossier de travail (--extract) -> hyprcursor (--create).
+  # Le dossier de sortie porte le nom du thème, comme le cherche libhyprcursor.
+  activeHyprCursorPackage = pkgs.runCommand "${activeCursorTheme}-hyprcursor" {
+    nativeBuildInputs = [ pkgs.hyprcursor pkgs.xcur2png ];
+  } ''
+    mkdir -p extract out "$out/share/icons"
+    hyprcursor-util --extract ${activeCursorPackage}/share/icons/${activeCursorTheme} --output extract
+    work=extract/extracted_${activeCursorTheme}
+    sed -i 's/^name = .*/name = ${activeCursorTheme}/' "$work/manifest.hl"
+    hyprcursor-util --create "$work" --output out
+    mv "out/theme_${activeCursorTheme}" "$out/share/icons/${activeCursorTheme}"
+  '';
+
 in
 {
   imports = [
@@ -109,7 +123,14 @@ in
     # Disponible aux applis XWayland et aux applis qui lisent XCursor.
     XCURSOR_THEME = activeCursorTheme;
     XCURSOR_SIZE = "24";
+
+    # hyprcursor : Hyprland et les apps qui le lisent prennent le thème ici.
+    HYPRCURSOR_THEME = activeCursorTheme;
   };
+
+  # Installe le thème hyprcursor là où libhyprcursor le cherche (~/.local/share/icons/<nom>).
+  xdg.dataFile."icons/${activeCursorTheme}".source =
+    "${activeHyprCursorPackage}/share/icons/${activeCursorTheme}";
 
   # Pas de gestion GTK ici : Noctalia / Matugen s'en charge.
   home.pointerCursor = {
