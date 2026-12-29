@@ -150,6 +150,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   
+    # split-monitor-workspaces : workspaces séparés par écran pour Hyprland (plugin Lua).
+    # Pas de flake.nix utilisé : le dépôt est copié tel quel dans ~/.config/hypr/plugins.
+    split-monitor-workspaces = {
+      url = "github:zjeffer/split-monitor-workspaces";
+      flake = false;
+    };
+
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     
     
