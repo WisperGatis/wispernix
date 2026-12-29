@@ -153,8 +153,8 @@ hl.bind("SUPER + SHIFT + s", function() move_scratchpad("spotify") end)
 package.path = package.path .. ";" .. os.getenv("HOME") .. "/.config/hypr/?.lua;" .. os.getenv("HOME") .. "/.config/hypr/?/init.lua"
 local smw = require("plugins.split-monitor-workspaces")
 
--- 5 workspaces persistants par écran (même nombre que Waybar).
-smw.setup({ workspace_count = 5 })
+-- 10 workspaces persistants par écran (1 à 10, comme Waybar).
+smw.setup({ workspace_count = 10 })
 
 local mainMod = "SUPER"
 for i = 1, smw.get_amount_of_workspaces() do
