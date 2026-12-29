@@ -26,9 +26,6 @@
 
   services.obscura.enable = true;
 
-  # Winc code editor, built from source in ./winc.
-  environment.systemPackages = [ inputs.winc.packages.x86_64-linux.default ];
-
   #inputs.OCCT.overlays.default
   #environment.systemPackages = [ claude-code ];
 
@@ -204,6 +201,8 @@
 
   environment.systemPackages = [
     zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # Winc code editor, built from source in ./winc.
+    inputs.winc.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.rhun-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.beer.packages.${pkgs.stdenv.hostPlatform.system}.default
     #inputs.tidemail.packages.${system}.default
