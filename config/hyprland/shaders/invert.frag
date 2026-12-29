@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: 색상 반전
+// Name: Invert colors
 // 색상을 반전합니다 (네거티브).
 precision highp float;
 in vec2 v_texcoord;

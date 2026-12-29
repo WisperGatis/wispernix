@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: CRT 스캔라인
+// Name: CRT scanlines
 // 옛날 CRT 느낌: 가로 줄무늬와 약한 비네트 (1080p 기준).
 precision highp float;
 in vec2 v_texcoord;

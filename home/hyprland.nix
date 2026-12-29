@@ -23,6 +23,7 @@ let
     tokyo-night = { primary = "#7aa2f7"; on_primary = "#1a1b26"; surface = "#1a1b26"; on_surface = "#c0caf5"; surface_variant = "#292e42"; tertiary = "#9ece6a"; error = "#f7768e"; };
     solarized-dark = { primary = "#268bd2"; on_primary = "#002b36"; surface = "#002b36"; on_surface = "#839496"; surface_variant = "#073642"; tertiary = "#859900"; error = "#dc322f"; };
     kanagawa = { primary = "#7e9cd8"; on_primary = "#1f1f28"; surface = "#1f1f28"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#dca561"; error = "#c34043"; };
+    kanagawa-paper = { primary = "#7fb4ca"; on_primary = "#16161d"; surface = "#16161d"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#e6c384"; error = "#e82424"; };
   };
 
   waybarCss = p: ''
@@ -59,15 +60,15 @@ let
       grid='listview { columns: 4; lines: 3; } element { orientation: vertical; } element-icon { size: 9em; }'
       # Génération en arrière-plan pendant le choix du thème, sans retarder le menu.
       ${thumbnailPython}/bin/python3 ${../config/rofi/wallpaper-thumbnails.py} warm "${wallpaperDir}" >/dev/null 2>&1 &
-      theme=$(printf 'Matugen 다크\nMatugen 라이트\n%s\n' "$(ls ${paletteDir})" | rofi -dmenu -p "테마" -theme ${rofiTheme}) || exit 0
+      theme=$(printf 'Matugen Dark\nMatugen Light\n%s\n' "$(ls ${paletteDir})" | rofi -dmenu -p "Theme" -theme ${rofiTheme}) || exit 0
       case "$theme" in
-        "Matugen 다크") mode=dark ;;
-        "Matugen 라이트") mode=light ;;
+        "Matugen Dark") mode=dark ;;
+        "Matugen Light") mode=light ;;
         *) mode="" ;;
       esac
       # Chaque entrée affiche le nom et une miniature (\0icon).
       img=$(${thumbnailPython}/bin/python3 ${../config/rofi/wallpaper-thumbnails.py} list "${wallpaperDir}" \
-        | rofi -dmenu -show-icons -p "배경화면" \
+        | rofi -dmenu -show-icons -p "Wallpaper" \
         -theme ${rofiTheme} -theme-str "$grid") || exit 0
       [ -n "$img" ] || exit 0
       path="${wallpaperDir}/$img"
@@ -88,7 +89,7 @@ let
     name = "clipboard-menu";
     runtimeInputs = [ rofi pkgs.cliphist pkgs.wl-clipboard ];
     text = ''
-      entry=$(cliphist list | rofi -dmenu -p "클립보드" -theme ${rofiTheme}) || exit 0
+      entry=$(cliphist list | rofi -dmenu -p "Clipboard" -theme ${rofiTheme}) || exit 0
       [ -n "$entry" ] || exit 0
       printf '%s' "$entry" | cliphist decode | wl-copy
     '';
@@ -101,11 +102,11 @@ let
     text = ''
       mode=''${1:-menu}
       if [ "$mode" = menu ]; then
-        choice=$(printf '영역\n전체 화면\n창\n' | rofi -dmenu -p "캡처" -theme ${rofiTheme}) || exit 0
+        choice=$(printf 'Region\nFull screen\nWindow\n' | rofi -dmenu -p "Capture" -theme ${rofiTheme}) || exit 0
         case "$choice" in
-          영역) mode=region ;;
-          "전체 화면") mode=full ;;
-          창) mode=window ;;
+          Region) mode=region ;;
+          "Full screen") mode=full ;;
+          Window) mode=window ;;
           *) exit 0 ;;
         esac
       fi
@@ -133,16 +134,16 @@ let
     name = "session-menu";
     runtimeInputs = [ rofi pkgs.systemd pkgs.unstable.hyprland pkgs.procps ];
     text = ''
-      choice=$(printf '잠금\n로그아웃\n재시작\n종료\n' | rofi -dmenu -p "세션" -theme ${rofiTheme}) || exit 0
+      choice=$(printf 'Lock\nLog out\nReboot\nShut down\n' | rofi -dmenu -p "Session" -theme ${rofiTheme}) || exit 0
       confirm() {
-        answer=$(printf '아니오\n예\n' | rofi -dmenu -p "$1 ?" -theme ${rofiTheme}) || return 1
-        [ "$answer" = "예" ]
+        answer=$(printf 'No\nYes\n' | rofi -dmenu -p "$1 ?" -theme ${rofiTheme}) || return 1
+        [ "$answer" = "Yes" ]
       }
       case "$choice" in
-        잠금) hyprlock ;;
-        로그아웃) confirm "로그아웃" && hyprctl dispatch "hl.dsp.exit()" ;;
-        재시작) confirm "재시작" && systemctl reboot ;;
-        종료) confirm "종료" && systemctl poweroff ;;
+        Lock) hyprlock ;;
+        "Log out") confirm "Log out" && hyprctl dispatch "hl.dsp.exit()" ;;
+        Reboot) confirm "Reboot" && systemctl reboot ;;
+        "Shut down") confirm "Shut down" && systemctl poweroff ;;
       esac
     '';
   };
@@ -222,12 +223,12 @@ let
         year=$(date -d "$first" +%Y)
         title=$(cal -m "$month" "$year" | sed -n 1p | sed 's/^ *//')
         grid=$(cal -m "$month" "$year" | tail -n +2)
-        choice=$(printf '‹ 이전 달\n%s\n› 다음 달\n' "$grid" \
+        choice=$(printf '‹ Previous month\n%s\n› Next month\n' "$grid" \
           | rofi -dmenu -p "$title" -theme ${rofiTheme} \
               -theme-str 'window { width: 24em; } listview { lines: 9; } element-text { font: "JetBrainsMono Nerd Font 12"; }') || exit 0
         case "$choice" in
-          "‹ 이전 달") offset=$((offset - 1)) ;;
-          "› 다음 달") offset=$((offset + 1)) ;;
+          "‹ Previous month") offset=$((offset - 1)) ;;
+          "› Next month") offset=$((offset + 1)) ;;
           *) exit 0 ;;
         esac
       done
@@ -327,15 +328,15 @@ let
         apply ""
         exit 0
       fi
-      # Chaque shader porte son nom dans une ligne "// 이름: ...".
+      # Chaque shader porte son nom dans une ligne "// Name: ...".
       list=$(for f in "$dir"/*.frag; do
         [ -e "$f" ] || continue
-        label=$(sed -n 's|^// 이름: *||p' "$f" | head -n 1)
+        label=$(sed -n 's|^// Name: *||p' "$f" | head -n 1)
         printf '%s\t%s\n' "''${label:-$(basename "$f" .frag)}" "$f"
       done)
-      choice=$( { printf '끄기 (비활성화)\n'; printf '%s\n' "$list" | cut -f1; } \
-        | rofi -dmenu -p "셰이더" -theme ${rofiTheme}) || exit 0
-      if [ "$choice" = "끄기 (비활성화)" ]; then
+      choice=$( { printf 'Off (disabled)\n'; printf '%s\n' "$list" | cut -f1; } \
+        | rofi -dmenu -p "Shader" -theme ${rofiTheme}) || exit 0
+      if [ "$choice" = "Off (disabled)" ]; then
         apply ""
       else
         path=$(printf '%s\n' "$list" | awk -F'\t' -v c="$choice" '$1 == c { print $2; exit }')
@@ -359,10 +360,10 @@ in
       modi: "drun,run,window,emoji";
       show-icons: true;
       drun-display-format: "{name}";
-      display-drun: "앱";
-      display-run: "실행";
-      display-window: "창";
-      display-emoji: "이모지";
+      display-drun: "Apps";
+      display-run: "Run";
+      display-window: "Window";
+      display-emoji: "Emoji";
     }
 
     @theme "${rofiTheme}"

@@ -871,6 +871,22 @@
     },
     "nixpkgs_7": {
       "locked": {
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_8": {
+      "locked": {
         "lastModified": 1797189117,
         "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "nixos",
@@ -1082,6 +1098,7 @@
         "tidemail": "tidemail",
         "twintail": "twintail",
         "waterfox": "waterfox",
+        "winc": "winc",
         "zen-browser": "zen-browser"
       }
     },
@@ -1412,10 +1429,24 @@
         "type": "github"
       }
     },
+    "winc": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "path": "./winc",
+        "type": "path"
+      },
+      "original": {
+        "path": "./winc",
+        "type": "path"
+      },
+      "parent": []
+    },
     "zen-browser": {
       "inputs": {
         "home-manager": "home-manager_3",
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_8"
       },
       "locked": {
         "lastModified": 1798444664,

@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: 비네트
+// Name: Vignette
 // 가장자리를 어둡게 해서 중앙에 시선을 모읍니다.
 precision highp float;
 in vec2 v_texcoord;
