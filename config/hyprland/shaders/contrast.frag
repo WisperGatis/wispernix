@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: 고대비
+// Name: High contrast
 // 대비를 높이고 밝기는 그대로 둡니다.
 precision highp float;
 in vec2 v_texcoord;

@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: 세피아
+// Name: Sepia
 // 따뜻한 세피아 톤.
 precision highp float;
 in vec2 v_texcoord;

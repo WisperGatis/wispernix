@@ -1,5 +1,5 @@
 #version 300 es
-// 이름: 흑백
+// Name: Grayscale
 // 화면 전체를 흑백으로 표시합니다.
 precision highp float;
 in vec2 v_texcoord;
