@@ -52,10 +52,35 @@ let
 
   thumbnailPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
 
+  # Dernier thème choisi dans la session Hyprland (mode Matugen + fond, ou palette). Propre à Hyprland :
+  # les sessions Noctalia ne le lisent pas et gardent le thème de Noctalia.
+  themeStateFile = "$HOME/.local/state/wispernix/hyprland-theme";
+
+  # Réapplique le thème Hyprland mémorisé : au démarrage de Hyprland et après chaque choix dans wallpaper-menu.
+  themeApply = pkgs.writeShellApplication {
+    name = "hyprland-theme-apply";
+    runtimeInputs = [ pkgs.matugen pkgs.coreutils pkgs.gnused pkgs.procps ];
+    text = ''
+      state_file="${themeStateFile}"
+      [ -f "$state_file" ] || exit 0
+      mode=$(sed -n 's/^mode=//p' "$state_file")
+      wallpaper=$(sed -n 's/^wallpaper=//p' "$state_file")
+      palette=$(sed -n 's/^palette=//p' "$state_file")
+      if [ -n "$mode" ]; then
+        [ -f "$wallpaper" ] || exit 0
+        matugen image "$wallpaper" --mode "$mode"
+      elif [ -n "$palette" ] && [ -d "${paletteDir}/$palette" ]; then
+        install -D -m 644 "${paletteDir}/$palette/colors.css" "$HOME/.config/waybar/colors.css"
+        install -D -m 644 "${paletteDir}/$palette/colors.rasi" "$HOME/.config/rofi/colors.rasi"
+      fi
+      pkill -SIGUSR2 waybar || true
+    '';
+  };
+
   # Fond d'écran : choix du thème (Matugen clair/sombre ou palette), puis image en grille de miniatures.
   wallpaperMenu = pkgs.writeShellApplication {
     name = "wallpaper-menu";
-    runtimeInputs = [ rofi pkgs.awww pkgs.matugen pkgs.findutils pkgs.coreutils ];
+    runtimeInputs = [ rofi pkgs.awww pkgs.findutils pkgs.coreutils themeApply ];
     text = ''
       grid='listview { columns: 4; lines: 3; } element { orientation: vertical; } element-icon { size: 9em; }'
       # Génération en arrière-plan pendant le choix du thème, sans retarder le menu.
@@ -73,14 +98,15 @@ let
       [ -n "$img" ] || exit 0
       path="${wallpaperDir}/$img"
       awww img "$path" --transition-type grow
+      state_file="${themeStateFile}"
+      mkdir -p "$(dirname "$state_file")"
       if [ -n "$mode" ]; then
-        matugen image "$path" --mode "$mode"
+        printf 'mode=%s\nwallpaper=%s\n' "$mode" "$path" > "$state_file"
       else
         [ -d "${paletteDir}/$theme" ] || exit 1
-        install -D -m 644 "${paletteDir}/$theme/colors.css" "$HOME/.config/waybar/colors.css"
-        install -D -m 644 "${paletteDir}/$theme/colors.rasi" "$HOME/.config/rofi/colors.rasi"
+        printf 'palette=%s\n' "$theme" > "$state_file"
       fi
-      pkill -SIGUSR2 waybar || true
+      hyprland-theme-apply
     '';
   };
 
@@ -420,6 +446,7 @@ in
 
   home.packages = [
     wallpaperMenu
+    themeApply
     clipboardMenu
     sessionMenu
     screenshot
