@@ -1,5 +1,7 @@
-# Matugen : génère les couleurs Waybar et Rofi depuis le fond d'écran.
-# Lancé par wallpaper-menu (home/hyprland.nix).
+# Matugen : génère les couleurs Waybar, Rofi et les apps dont Noctalia rend le modèle
+# (WezTerm, Rio, Helix, Zellij, Luciole) depuis le thème Hyprland.
+# Lancé par hyprland-theme-apply (home/hyprland.nix). Obsidian n'est pas inclus : son modèle
+# passe par un script dynamique de Noctalia.
 
 [config]
 
@@ -10,3 +12,24 @@ output_path = "~/.config/waybar/colors.css"
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi.rasi"
 output_path = "~/.config/rofi/colors.rasi"
+
+# Modèles Noctalia réutilisés : même syntaxe {{colors.X.default.hex}} que Matugen.
+[templates.wezterm]
+input_path = "~/.config/noctalia/templates/wezterm-colors.lua"
+output_path = "~/.config/wezterm/colors/noctalia.lua"
+
+[templates.rio]
+input_path = "~/.config/noctalia/templates/rio-theme.toml"
+output_path = "~/.config/rio/themes/noctalia.toml"
+
+[templates.helix]
+input_path = "~/.config/noctalia/templates/helix-theme.toml"
+output_path = "~/.config/helix/themes/noctalia.toml"
+
+[templates.zellij]
+input_path = "~/.config/noctalia/templates/zellij-theme.kdl"
+output_path = "~/.config/zellij/themes/noctalia.kdl"
+
+[templates.luciole]
+input_path = "~/.config/noctalia/templates/luciole-colors.toml"
+output_path = "~/.config/luciole/colors.toml"
