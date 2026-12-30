@@ -103,10 +103,9 @@
 
     # -- .NET --------------------------------------------------------
 
-    unstable.dotnet-sdk_10
-    unstable.dotnet-sdk_11
-    dotnet-sdk
-    dotnet-sdk_10
+    #unstable.dotnet-sdk_10
+    #unstable.dotnet-sdk_11
+    #dotnet-sdk
     roslyn
     unstable.roslyn-ls
 
