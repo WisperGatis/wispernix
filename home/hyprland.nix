@@ -354,6 +354,9 @@ in
   xdg.configFile."hypr/hyprland.lua".source = ../config/hyprland/hyprland.lua;
   xdg.configFile."hypr/shaders" = { source = ../config/hyprland/shaders; recursive = true; };
 
+  # Plugin Lua split-monitor-workspaces (Hyprland >= 0.55). Chargé par require dans hyprland.lua.
+  xdg.configFile."hypr/plugins/split-monitor-workspaces".source = inputs.split-monitor-workspaces;
+
   # Rofi : menu de lancement, émojis en mode "emoji", thème Matugen.
   xdg.configFile."rofi/config.rasi".text = ''
     configuration {

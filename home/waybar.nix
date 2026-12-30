@@ -53,8 +53,8 @@ in
         all-outputs = false;
         format = "{name}";
         on-click = "activate";
-        # Cinq workspaces toujours visibles ; la molette passe au précédent / suivant.
-        persistent-workspaces = { "*" = 5; };
+        # Dix workspaces toujours visibles (1 à 10, comme le plugin Hyprland) ; la molette passe au précédent / suivant.
+        persistent-workspaces = { "*" = 10; };
         on-scroll-up = "${hyprctl} dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "${hyprctl} dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
       };

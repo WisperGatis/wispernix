@@ -146,13 +146,23 @@ hl.bind("SUPER + s", function() toggle_scratchpad("spotify") end)
 hl.bind("SUPER + SHIFT + s", function() move_scratchpad("spotify") end)
 
 -- ##########
--- Workspaces (par écran, sur l'écran focus)
+-- Workspaces (un jeu par écran, via split-monitor-workspaces)
 -- ##########
 
-for i = 1, 9 do
-  hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = tostring(i) }))
+-- Plugin installé par home/hyprland.nix dans ~/.config/hypr/plugins.
+package.path = package.path .. ";" .. os.getenv("HOME") .. "/.config/hypr/?.lua;" .. os.getenv("HOME") .. "/.config/hypr/?/init.lua"
+local smw = require("plugins.split-monitor-workspaces")
+
+-- 10 workspaces persistants par écran (1 à 10, comme Waybar).
+smw.setup({ workspace_count = 10 })
+
+local mainMod = "SUPER"
+for i = 1, smw.get_amount_of_workspaces() do
+  local n = tostring(i)
+  if n == "10" then n = "0" end
+  hl.bind(mainMod .. " + " .. n, smw.workspace(n))
+  hl.bind(mainMod .. " + SHIFT + " .. n, smw.move_to_workspace_silent(n))
 end
-hl.bind("SUPER + 0", hl.dsp.focus({ workspace = "10" }))
 
 -- ##########
 -- Programmes
