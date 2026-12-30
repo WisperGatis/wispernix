@@ -61,6 +61,7 @@
     vis
     unstable.emacs
     unstable.eclipses.eclipse-cpp
+    lapce
 
     # -- Git -----------------------------------------------------
 
@@ -111,7 +112,7 @@
 
     # -- AI tools ----------------------------------------------------
 
-    #unstable.opencode
+    unstable.opencode
     #unstable.opencode-desktop
     pkgs.claude-code
     #unstable.claude-code
