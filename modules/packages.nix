@@ -75,7 +75,7 @@
 
     #nodejs_26
     rustc
-    dotnetCorePackages.sdk_11_0
+    #dotnetCorePackages.sdk_11_0
     cargo
     clippy
     rustfmt
