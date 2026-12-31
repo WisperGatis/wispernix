@@ -416,6 +416,8 @@ in
   xdg.configFile."matugen/config.toml".source = ../config/matugen/config.toml;
   xdg.configFile."matugen/templates/waybar.css".source = ../config/matugen/templates/waybar.css;
   xdg.configFile."matugen/templates/rofi.rasi".source = ../config/matugen/templates/rofi.rasi;
+  xdg.configFile."matugen/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;
+  xdg.configFile."matugen/templates/fastfetch-logo.jsonc".source = ../config/matugen/templates/fastfetch-logo.jsonc;
 
   # Verrouillage et veille : hyprlock verrouille, hypridle éteint l'écran puis verrouille.
   programs.hyprlock.enable = true;

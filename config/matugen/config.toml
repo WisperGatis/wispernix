@@ -33,3 +33,12 @@ output_path = "~/.config/zellij/themes/noctalia.kdl"
 [templates.luciole]
 input_path = "~/.config/noctalia/templates/luciole-colors.toml"
 output_path = "~/.config/luciole/colors.toml"
+
+# tmux (options @noctalia_*) et fetch-box (couleur du logo, lue par config/fastfetch/box.py).
+[templates.tmux]
+input_path = "~/.config/matugen/templates/tmux.conf"
+output_path = "~/.config/tmux/themes/noctalia.conf"
+
+[templates.fastfetch]
+input_path = "~/.config/matugen/templates/fastfetch-logo.jsonc"
+output_path = "~/.config/fastfetch/themes/noctalia.jsonc"
