@@ -78,8 +78,8 @@ body.matugen {
 
   --background-light: {{ colors.surface_container_low.default.hex }};
   --background-lighter: {{ colors.surface_container_high.default.hex }};
-  --background-darker-80: {{ colors.scrim.default.hex | set_alpha 0.8 }};
-  --eighty-percent-black: {{ colors.scrim.default.hex | set_alpha 0.8 }};
+  --background-darker-80: {{ colors.scrim.default.hex }}cc;
+  --eighty-percent-black: {{ colors.scrim.default.hex }}cc;
 
   --primary-button: {{ colors.primary.default.hex }};
   --primary-active: {{ colors.primary_container.default.hex }};
@@ -93,7 +93,7 @@ body.matugen {
   --navbar-active: {{ colors.primary_container.default.hex }};
   --navbar-inactive: {{ colors.on_surface_variant.default.hex }};
 
-  --gamecard-title-color: {{ colors.on_surface_variant.default.hex | set_alpha 0.8 }};
+  --gamecard-title-color: {{ colors.on_surface_variant.default.hex }}cc;
 
   /* On-Screen-Keyboard + gefuehrter Tour, fehlten im Community-Template */
   --osk-background: {{ colors.surface.default.hex }};
