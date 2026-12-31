@@ -428,7 +428,6 @@ in
   xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
   xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
   xdg.configFile."matugen/templates/zellij-theme.kdl".source = config.xdg.configFile."noctalia/templates/zellij-theme.kdl".source;
-  xdg.configFile."matugen/templates/luciole-colors.toml".source = config.xdg.configFile."noctalia/templates/luciole-colors.toml".source;
   # Dossier des thèmes Heroic, créé d'avance pour que matugen puisse y écrire avant le premier lancement de Heroic.
   xdg.configFile."heroic/themes/.keep".text = "";
 
