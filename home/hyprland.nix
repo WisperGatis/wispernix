@@ -72,6 +72,24 @@ let
 
   thumbnailPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
 
+  # Sessions Noctalia (Umbriel, Mango, driftwm) : au login, demande à Noctalia de re-rendre ses modèles
+  # (matugen/templates) pour que Waybar-less apps (Steam, Heroic, tmux, ...) suivent son thème, pas celui de Hyprland.
+  # Noctalia peut mettre quelques secondes à répondre, donc on réessaie jusqu'à 30 s.
+  noctaliaThemeApply = pkgs.writeShellApplication {
+    name = "noctalia-theme-apply";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = ''
+      for _ in $(seq 1 30); do
+        if noctalia msg templates-apply >/dev/null 2>&1; then
+          exit 0
+        fi
+        sleep 1
+      done
+      echo "noctalia-theme-apply: Noctalia n'a pas répondu" >&2
+      exit 1
+    '';
+  };
+
   # Dernier thème choisi dans la session Hyprland (mode Matugen + fond, ou palette). Propre à Hyprland :
   # les sessions Noctalia ne le lisent pas et gardent le thème de Noctalia.
   themeStateFile = "$HOME/.local/state/wispernix/hyprland-theme";
@@ -475,6 +493,7 @@ in
   home.packages = [
     wallpaperMenu
     themeApply
+    noctaliaThemeApply
     clipboardMenu
     sessionMenu
     screenshot

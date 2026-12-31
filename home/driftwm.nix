@@ -19,6 +19,7 @@
       # Mêmes programmes que Umbriel (exec_once).
       autostart = [
         "noctalia"
+        "noctalia-theme-apply"
         "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
         "gsettings set org.gnome.desktop.interface cursor-theme 'Aemeath'"
         "gsettings set org.gnome.desktop.interface cursor-size 24"
