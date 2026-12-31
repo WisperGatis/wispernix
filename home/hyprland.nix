@@ -422,6 +422,13 @@ in
   xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
   xdg.configFile."matugen/templates/heroic.css".source = ../config/matugen/templates/heroic.css;
   xdg.configFile."matugen/templates/millennium.css".source = ../config/matugen/templates/millennium.css;
+  # Modèles Noctalia réutilisés par Matugen : copiés dans ~/.config/matugen/templates pour que Matugen
+  # ne dépende plus de ~/.config/noctalia (un fichier manquant faisait échouer toute la passe).
+  xdg.configFile."matugen/templates/wezterm-colors.lua".source = config.xdg.configFile."noctalia/templates/wezterm-colors.lua".source;
+  xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
+  xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
+  xdg.configFile."matugen/templates/zellij-theme.kdl".source = config.xdg.configFile."noctalia/templates/zellij-theme.kdl".source;
+  xdg.configFile."matugen/templates/luciole-colors.toml".source = config.xdg.configFile."noctalia/templates/luciole-colors.toml".source;
   # Dossier des thèmes Heroic, créé d'avance pour que matugen puisse y écrire avant le premier lancement de Heroic.
   xdg.configFile."heroic/themes/.keep".text = "";
 
