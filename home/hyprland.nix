@@ -11,11 +11,11 @@ let
   # Rofi lit le thème et les couleurs générées par Matugen.
   rofiTheme = "${home}/.config/rofi/theme.rasi";
 
-  # Palettes classiques (valeurs des thèmes publiés). Chacune produit colors.css (Waybar)
-  # et colors.rasi (Rofi), avec les mêmes noms que les modèles Matugen.
+  # Palettes classiques : la couleur primary sert de graine à Matugen. Choisir une palette applique donc
+  # un thème Matugen complet à toutes les apps (mode dark par défaut, light si indiqué).
   palettes = {
     catppuccin-mocha = { primary = "#f5e0dc"; on_primary = "#1e1e2e"; surface = "#1e1e2e"; on_surface = "#cdd6f4"; surface_variant = "#313244"; tertiary = "#f9e2af"; error = "#f38ba8"; };
-    catppuccin-latte = { primary = "#dc8a78"; on_primary = "#eff1f5"; surface = "#eff1f5"; on_surface = "#4c4f69"; surface_variant = "#ccd0da"; tertiary = "#df8e1d"; error = "#d20f39"; };
+    catppuccin-latte = { mode = "light"; primary = "#dc8a78"; on_primary = "#eff1f5"; surface = "#eff1f5"; on_surface = "#4c4f69"; surface_variant = "#ccd0da"; tertiary = "#df8e1d"; error = "#d20f39"; };
     gruvbox-dark = { primary = "#fabd2f"; on_primary = "#282828"; surface = "#282828"; on_surface = "#ebdbb2"; surface_variant = "#3c3836"; tertiary = "#b8bb26"; error = "#fb4934"; };
     nord = { primary = "#88c0d0"; on_primary = "#2e3440"; surface = "#2e3440"; on_surface = "#d8dee9"; surface_variant = "#3b4252"; tertiary = "#a3be8c"; error = "#bf616a"; };
     rose-pine = { primary = "#c4a7e7"; on_primary = "#191724"; surface = "#191724"; on_surface = "#e0def4"; surface_variant = "#26233a"; tertiary = "#f6c177"; error = "#eb6f92"; };
@@ -26,49 +26,11 @@ let
     kanagawa-paper = { primary = "#7fb4ca"; on_primary = "#16161d"; surface = "#16161d"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#e6c384"; error = "#e82424"; };
   };
 
-  waybarCss = p: ''
-    @define-color primary ${p.primary};
-    @define-color on_primary ${p.on_primary};
-    @define-color surface ${p.surface};
-    @define-color on_surface ${p.on_surface};
-    @define-color tertiary ${p.tertiary};
-    @define-color error ${p.error};
-  '';
-
-  rofiRasi = p: ''
-    * {
-        primary: ${p.primary};
-        on-primary: ${p.on_primary};
-        surface: ${p.surface};
-        on-surface: ${p.on_surface};
-        surface-variant: ${p.surface_variant};
-    }
-  '';
-
-  # Même palette pour le prompt fish (mêmes rôles que le modèle Matugen config/matugen/templates/fish-palette.toml).
-  fishPalette = p: ''
-    [palettes.noctalia]
-    blue = "${p.primary}"
-    red = "${p.error}"
-    green = "${p.tertiary}"
-    yellow = "${p.tertiary}"
-    mauve = "${p.primary}"
-    pink = "${p.primary}"
-    peach = "${p.tertiary}"
-    teal = "${p.primary}"
-    sky = "${p.primary}"
-    lavender = "${p.primary}"
-    base = "${p.surface}"
-    text = "${p.on_surface}"
-    subtext0 = "${p.on_surface}"
-    surface1 = "${p.surface_variant}"
-  '';
-
-  paletteDir = pkgs.linkFarm "palettes" (lib.concatLists (lib.mapAttrsToList (slug: p: [
-    { name = "${slug}/colors.css"; path = pkgs.writeText "${slug}-colors.css" (waybarCss p); }
-    { name = "${slug}/colors.rasi"; path = pkgs.writeText "${slug}-colors.rasi" (rofiRasi p); }
-    { name = "${slug}/palette.toml"; path = pkgs.writeText "${slug}-palette.toml" (fishPalette p); }
-  ]) palettes));
+  # Une graine (seed) et un mode par palette, lus par hyprland-theme-apply.
+  paletteDir = pkgs.linkFarm "palettes" (lib.mapAttrsToList (slug: p: {
+    name = "${slug}/seed";
+    path = pkgs.writeText "${slug}-seed" "seed=${p.primary}\nmode=${p.mode or "dark"}\n";
+  }) palettes);
 
   thumbnailPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
 
@@ -107,10 +69,10 @@ let
       if [ -n "$mode" ]; then
         [ -f "$wallpaper" ] || exit 0
         matugen image "$wallpaper" --mode "$mode"
-      elif [ -n "$palette" ] && [ -d "${paletteDir}/$palette" ]; then
-        install -D -m 644 "${paletteDir}/$palette/colors.css" "$HOME/.config/waybar/colors.css"
-        install -D -m 644 "${paletteDir}/$palette/colors.rasi" "$HOME/.config/rofi/colors.rasi"
-        install -D -m 644 "${paletteDir}/$palette/palette.toml" "$HOME/.config/wispernix/palette.toml"
+      elif [ -n "$palette" ] && [ -f "${paletteDir}/$palette/seed" ]; then
+        seed=$(sed -n 's/^seed=//p' "${paletteDir}/$palette/seed")
+        pmode=$(sed -n 's/^mode=//p' "${paletteDir}/$palette/seed")
+        matugen color hex "$seed" --mode "$pmode"
       fi
       pkill -SIGUSR2 waybar || true
     '';
