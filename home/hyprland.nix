@@ -440,6 +440,9 @@ in
   xdg.configFile."matugen/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;
   xdg.configFile."matugen/templates/fastfetch-logo.jsonc".source = ../config/matugen/templates/fastfetch-logo.jsonc;
   xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
+  xdg.configFile."matugen/templates/heroic.css".source = ../config/matugen/templates/heroic.css;
+  # Dossier des thèmes Heroic, créé d'avance pour que matugen puisse y écrire avant le premier lancement de Heroic.
+  xdg.configFile."heroic/themes/.keep".text = "";
 
   # Verrouillage et veille : hyprlock verrouille, hypridle éteint l'écran puis verrouille.
   programs.hyprlock.enable = true;

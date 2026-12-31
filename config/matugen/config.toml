@@ -43,6 +43,11 @@ output_path = "~/.config/tmux/themes/noctalia.conf"
 input_path = "~/.config/matugen/templates/fastfetch-logo.jsonc"
 output_path = "~/.config/fastfetch/themes/noctalia.jsonc"
 
+# Heroic Games Launcher : même thème que le modèle communautaire Noctalia (heroiclauncher).
+[templates.heroic]
+input_path = "~/.config/matugen/templates/heroic.css"
+output_path = "~/.config/heroic/themes/matugen.css"
+
 # Palette du prompt fish (fichier propre, lu seulement en session Hyprland).
 [templates.fish]
 input_path = "~/.config/matugen/templates/fish-palette.toml"
