@@ -45,9 +45,29 @@ let
     }
   '';
 
+  # Même palette pour le prompt fish (mêmes rôles que le modèle Matugen config/matugen/templates/fish-palette.toml).
+  fishPalette = p: ''
+    [palettes.noctalia]
+    blue = "${p.primary}"
+    red = "${p.error}"
+    green = "${p.tertiary}"
+    yellow = "${p.tertiary}"
+    mauve = "${p.primary}"
+    pink = "${p.primary}"
+    peach = "${p.tertiary}"
+    teal = "${p.primary}"
+    sky = "${p.primary}"
+    lavender = "${p.primary}"
+    base = "${p.surface}"
+    text = "${p.on_surface}"
+    subtext0 = "${p.on_surface}"
+    surface1 = "${p.surface_variant}"
+  '';
+
   paletteDir = pkgs.linkFarm "palettes" (lib.concatLists (lib.mapAttrsToList (slug: p: [
     { name = "${slug}/colors.css"; path = pkgs.writeText "${slug}-colors.css" (waybarCss p); }
     { name = "${slug}/colors.rasi"; path = pkgs.writeText "${slug}-colors.rasi" (rofiRasi p); }
+    { name = "${slug}/palette.toml"; path = pkgs.writeText "${slug}-palette.toml" (fishPalette p); }
   ]) palettes));
 
   thumbnailPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
@@ -72,6 +92,7 @@ let
       elif [ -n "$palette" ] && [ -d "${paletteDir}/$palette" ]; then
         install -D -m 644 "${paletteDir}/$palette/colors.css" "$HOME/.config/waybar/colors.css"
         install -D -m 644 "${paletteDir}/$palette/colors.rasi" "$HOME/.config/rofi/colors.rasi"
+        install -D -m 644 "${paletteDir}/$palette/palette.toml" "$HOME/.config/wispernix/palette.toml"
       fi
       pkill -SIGUSR2 waybar || true
     '';
@@ -418,6 +439,7 @@ in
   xdg.configFile."matugen/templates/rofi.rasi".source = ../config/matugen/templates/rofi.rasi;
   xdg.configFile."matugen/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;
   xdg.configFile."matugen/templates/fastfetch-logo.jsonc".source = ../config/matugen/templates/fastfetch-logo.jsonc;
+  xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
 
   # Verrouillage et veille : hyprlock verrouille, hypridle éteint l'écran puis verrouille.
   programs.hyprlock.enable = true;
