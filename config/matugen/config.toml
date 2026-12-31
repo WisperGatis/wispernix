@@ -43,6 +43,11 @@ output_path = "~/.config/tmux/themes/noctalia.conf"
 input_path = "~/.config/matugen/templates/fastfetch-logo.jsonc"
 output_path = "~/.config/fastfetch/themes/noctalia.jsonc"
 
+# Steam (Millennium, thème Material) : la CSS lit ce fichier, en session client comme en boutique.
+[templates.millennium]
+input_path = "~/.config/matugen/templates/millennium.css"
+output_path = "~/.local/share/Steam/millennium/themes/Material-Theme/css/main/colors/matugen.css"
+
 # Heroic Games Launcher : même thème que le modèle communautaire Noctalia (heroiclauncher).
 [templates.heroic]
 input_path = "~/.config/matugen/templates/heroic.css"

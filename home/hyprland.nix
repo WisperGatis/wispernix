@@ -441,6 +441,7 @@ in
   xdg.configFile."matugen/templates/fastfetch-logo.jsonc".source = ../config/matugen/templates/fastfetch-logo.jsonc;
   xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
   xdg.configFile."matugen/templates/heroic.css".source = ../config/matugen/templates/heroic.css;
+  xdg.configFile."matugen/templates/millennium.css".source = ../config/matugen/templates/millennium.css;
   # Dossier des thèmes Heroic, créé d'avance pour que matugen puisse y écrire avant le premier lancement de Heroic.
   xdg.configFile."heroic/themes/.keep".text = "";
 
