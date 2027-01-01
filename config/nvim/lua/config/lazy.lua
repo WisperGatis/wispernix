@@ -50,8 +50,4 @@ require("lazy").setup({
       },
     },
   },
-  {
-  "LazyVim/LazyVim",
-  -- La palette Matugen est appliquée dans config/autocmds.lua (après le chargement des plugins).
-  },
 })
