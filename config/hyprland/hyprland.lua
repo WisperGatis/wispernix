@@ -121,6 +121,9 @@ for name, pad in pairs(scratchpads) do
   hl.window_rule({ match = { class = pad.class }, workspace = "special:" .. name, float = true })
 end
 
+-- Vesktop : opaque, sinon la transparence et le flou globaux rendent Discord sombre et translucide.
+hl.window_rule({ match = { class = "[Vv]esktop" }, opacity = 1.0 })
+
 local function toggle_scratchpad(name)
   if hl.get_workspace("special:" .. name) then
     hl.dispatch(hl.dsp.workspace.toggle_special(name))
