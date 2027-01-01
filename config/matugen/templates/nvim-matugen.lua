@@ -21,11 +21,12 @@ function M.setup()
     base07 = "{{colors.inverse_on_surface.default.hex}}",
     base08 = "{{colors.error.default.hex}}",
     base09 = "{{colors.tertiary.default.hex}}",
-    base0A = "{{colors.tertiary.default.hex}}",
-    base0B = "{{colors.secondary.default.hex}}",
-    base0C = "{{colors.primary_container.default.hex}}",
+    -- Mêmes rôles que les ANSI de WezTerm (config/wezterm/colors/noctalia.lua).
+    base0A = "{{colors.secondary.default.hex}}",
+    base0B = "{{colors.tertiary.default.hex}}",
+    base0C = "{{colors.on_secondary_container.default.hex}}",
     base0D = "{{colors.primary.default.hex}}",
-    base0E = "{{colors.secondary_container.default.hex}}",
+    base0E = "{{colors.on_primary_container.default.hex}}",
     base0F = "{{colors.on_error_container.default.hex}}",
   })
 end
