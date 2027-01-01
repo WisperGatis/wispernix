@@ -45,6 +45,12 @@ output_path = "~/.config/fastfetch/themes/noctalia.jsonc"
 input_path = "~/.config/matugen/templates/millennium.css"
 output_path = "~/.local/share/Steam/millennium/themes/Material-Theme/css/main/colors/matugen.css"
 
+# Même fichier pour l'ancien emplacement des skins Steam : le loader de Material lit /skins/…, que
+# Millennium peut servir depuis steamui/skins selon la version.
+[templates.millennium-steamui]
+input_path = "~/.config/matugen/templates/millennium.css"
+output_path = "~/.local/share/Steam/steamui/skins/Material-Theme/css/main/colors/matugen.css"
+
 # Heroic Games Launcher : même thème que le modèle communautaire Noctalia (heroiclauncher).
 [templates.heroic]
 input_path = "~/.config/matugen/templates/heroic.css"
