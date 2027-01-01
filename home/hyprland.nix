@@ -63,10 +63,17 @@ let
         if [ $(( (299 * r + 587 * g + 114 * b) / 1000 )) -gt 128 ]; then cs=prefer-light; fi
       fi
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Zed : son thème de base (clair/sombre) suit la même luminosité, sinon onglets et gouttière restent sombres.
+      zed_theme="$HOME/.config/zed/themes/noctalia.json"
+      if [ -f "$zed_theme" ]; then
+        app=dark
+        if [ "$cs" = prefer-light ]; then app=light; fi
+        sed -i "s/\"appearance\": \"[a-z]*\"/\"appearance\": \"$app\"/" "$zed_theme"
+      fi
     '';
   };
 
-  # Dernier thème choisi dans la session Hyprland (mode Matugen + fond, ou palette). Propre à Hyprland :
+  #Dernier thème choisi dans la session Hyprland (mode Matugen + fond, ou palette). Propre à Hyprland :
   # les sessions Noctalia ne le lisent pas et gardent le thème de Noctalia.
   themeStateFile = "$HOME/.local/state/wispernix/hyprland-theme";
 
