@@ -39,16 +39,30 @@ let
   # Noctalia peut mettre quelques secondes à répondre, donc on réessaie jusqu'à 30 s.
   noctaliaThemeApply = pkgs.writeShellApplication {
     name = "noctalia-theme-apply";
-    runtimeInputs = [ pkgs.coreutils ];
+    runtimeInputs = [ pkgs.coreutils pkgs.gnused pkgs.glib ];
     text = ''
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+      applied=0
       for _ in $(seq 1 30); do
         if noctalia msg templates-apply >/dev/null 2>&1; then
-          exit 0
+          applied=1
+          break
         fi
         sleep 1
       done
-      echo "noctalia-theme-apply: Noctalia n'a pas répondu" >&2
-      exit 1
+      if [ "$applied" = 0 ]; then
+        echo "noctalia-theme-apply: Noctalia n'a pas répondu" >&2
+        exit 1
+      fi
+      # Clair/sombre selon le thème Noctalia (fond WezTerm, rendu par Noctalia), pour que les apps
+      # non thémées ne restent pas sur le mode clair laissé par Hyprland.
+      bg=$(sed -n 's/.*background = "#\([0-9a-fA-F]\{6\}\)".*/\1/p' "$HOME/.config/wezterm/colors/noctalia.lua" | head -1)
+      cs=prefer-dark
+      if [ -n "$bg" ]; then
+        r=$((16#''${bg:0:2})); g=$((16#''${bg:2:2})); b=$((16#''${bg:4:2}))
+        if [ $(( (299 * r + 587 * g + 114 * b) / 1000 )) -gt 128 ]; then cs=prefer-light; fi
+      fi
+      gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
     '';
   };
 
