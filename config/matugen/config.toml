@@ -20,7 +20,7 @@ output_path = "~/.config/zed/themes/noctalia.json"
 
 [templates.vesktop]
 input_path = "~/.config/matugen/templates/vesktop-noctalia.css"
-output_path = "~/.config/vesktop/themes/noctalia.css"
+output_path = "~/.config/vesktop/themes/noctalia.theme.css"
 
 [templates.wezterm]
 input_path = "~/.config/matugen/templates/wezterm-colors.lua"
