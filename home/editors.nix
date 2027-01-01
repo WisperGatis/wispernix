@@ -287,6 +287,15 @@
       output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia.json"
     '';
 
+    # Helium (Chromium) : thème de navigateur "Noctalia" (dossier non empaqueté) dans ~/.config/wispernix/helium-theme.
+    "noctalia/templates/helium-manifest.json".source = ../config/helium/colors/manifest.json;
+
+    "noctalia/helium.toml".text = ''
+      [theme.templates.user.helium]
+      input_path = "templates/helium-manifest.json"
+      output_path = "$XDG_CONFIG_HOME/wispernix/helium-theme/manifest.json"
+    '';
+
     "noctalia/zed.toml".text = ''
       [theme.templates.user.zed]
       input_path = "templates/zed-theme.json"
