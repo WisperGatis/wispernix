@@ -6,3 +6,18 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Palette Matugen (Hyprland) : appliquée ici, une fois les plugins chargés (VeryLazy).
+-- Les erreurs sont affichées au lieu de retomber silencieusement sur le thème par défaut.
+do
+  local path = vim.fn.expand("~/.cache/noctalia/nvim/matugen.lua")
+  local ok, theme = pcall(dofile, path)
+  if not ok then
+    vim.notify("matugen.lua : " .. tostring(theme), vim.log.levels.WARN)
+  elseif type(theme) == "table" and theme.setup then
+    local ok_setup, err = pcall(theme.setup)
+    if not ok_setup then
+      vim.notify("matugen setup : " .. tostring(err), vim.log.levels.WARN)
+    end
+  end
+end
