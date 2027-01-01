@@ -79,6 +79,8 @@ let
       fi
       # Clair/sombre pour les apps qui suivent la préférence système (Helium/Chromium, GTK, portails).
       if [ "$scheme" = light ]; then cs=prefer-light; else cs=prefer-dark; fi
+      # Le schéma org.gnome.desktop.interface n'est pas toujours installé : on pointe vers celui de nixpkgs.
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
       pkill -SIGUSR2 waybar || true
     '';
