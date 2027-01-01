@@ -3,6 +3,13 @@
 local M = {}
 
 function M.setup()
+  -- Clair ou sombre selon la luminosité du fond : Neovim doit suivre la palette, pas rester en sombre.
+  local bg = "{{colors.surface.default.hex}}"
+  local r = tonumber(bg:sub(2, 3), 16)
+  local g = tonumber(bg:sub(4, 5), 16)
+  local b = tonumber(bg:sub(6, 7), 16)
+  vim.o.background = (0.299 * r + 0.587 * g + 0.114 * b) > 128 and "light" or "dark"
+
   require("base16-colorscheme").setup({
     base00 = "{{colors.surface.default.hex}}",
     base01 = "{{colors.surface_container_low.default.hex}}",
