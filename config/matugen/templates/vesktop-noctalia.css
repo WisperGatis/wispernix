@@ -60,3 +60,12 @@
   --scrollbar-auto-thumb: {{colors.outline.default.hex}};
   --scrollbar-auto-track: transparent;
 }
+
+/* Discord ajoute des dégradés sombres (images de fond) au chat et aux calques .theme-darker : on les retire. */
+[class*="chatContent_"],
+[class*="chat_"],
+.theme-darker [class*="bg_"],
+.theme-dark [class*="bg_"] {
+  background-image: none !important;
+}
+
