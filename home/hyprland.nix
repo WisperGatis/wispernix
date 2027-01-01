@@ -103,6 +103,13 @@ let
       # Le schéma org.gnome.desktop.interface n'est pas toujours installé : on pointe vers celui de nixpkgs.
       export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Zed : base clair/sombre alignée sur le thème Hyprland (même fichier que Noctalia).
+      zed_theme="$HOME/.config/zed/themes/noctalia.json"
+      if [ -f "$zed_theme" ]; then
+        app=dark
+        if [ "$cs" = prefer-light ]; then app=light; fi
+        sed -i "s/\"appearance\": \"[a-z]*\"/\"appearance\": \"$app\"/" "$zed_theme"
+      fi
       pkill -SIGUSR2 waybar || true
     '';
   };
@@ -455,6 +462,7 @@ in
   # Modèles Noctalia réutilisés par Matugen : copiés dans ~/.config/matugen/templates pour que Matugen
   # ne dépende plus de ~/.config/noctalia (un fichier manquant faisait échouer toute la passe).
   xdg.configFile."matugen/templates/wezterm-colors.lua".source = config.xdg.configFile."noctalia/templates/wezterm-colors.lua".source;
+  xdg.configFile."matugen/templates/zed-theme.json".source = config.xdg.configFile."noctalia/templates/zed-theme.json".source;
   xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
   xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
   xdg.configFile."matugen/templates/zellij-theme.kdl".source = config.xdg.configFile."noctalia/templates/zellij-theme.kdl".source;
