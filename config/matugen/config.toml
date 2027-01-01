@@ -1,5 +1,7 @@
-# Matugen : génère les couleurs Waybar et Rofi depuis le fond d'écran.
-# Lancé par wallpaper-menu (home/hyprland.nix).
+# Matugen : génère les couleurs Waybar, Rofi et les apps dont Noctalia rend le modèle
+# (WezTerm, Rio, Helix, Zellij, Luciole) depuis le thème Hyprland.
+# Lancé par hyprland-theme-apply (home/hyprland.nix). Obsidian n'est pas inclus : son modèle
+# passe par un script dynamique de Noctalia.
 
 [config]
 
@@ -10,3 +12,64 @@ output_path = "~/.config/waybar/colors.css"
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi.rasi"
 output_path = "~/.config/rofi/colors.rasi"
+
+# Modèles Noctalia réutilisés : même syntaxe {{colors.X.default.hex}} que Matugen.
+[templates.zed]
+input_path = "~/.config/matugen/templates/zed-theme.json"
+output_path = "~/.config/zed/themes/noctalia.json"
+
+[templates.vesktop]
+input_path = "~/.config/matugen/templates/vesktop-noctalia.css"
+output_path = "~/.config/vesktop/themes/noctalia.theme.css"
+
+[templates.wezterm]
+input_path = "~/.config/matugen/templates/wezterm-colors.lua"
+output_path = "~/.config/wezterm/colors/noctalia.lua"
+
+[templates.rio]
+input_path = "~/.config/matugen/templates/rio-theme.toml"
+output_path = "~/.config/rio/themes/noctalia.toml"
+
+[templates.helix]
+input_path = "~/.config/matugen/templates/helix-theme.toml"
+output_path = "~/.config/helix/themes/noctalia.toml"
+
+[templates.zellij]
+input_path = "~/.config/matugen/templates/zellij-theme.kdl"
+output_path = "~/.config/zellij/themes/noctalia.kdl"
+
+
+# tmux (options @noctalia_*) et fetch-box (couleur du logo, lue par config/fastfetch/box.py).
+[templates.tmux]
+input_path = "~/.config/matugen/templates/tmux.conf"
+output_path = "~/.config/tmux/themes/noctalia.conf"
+
+[templates.fastfetch]
+input_path = "~/.config/matugen/templates/fastfetch-logo.jsonc"
+output_path = "~/.config/fastfetch/themes/noctalia.jsonc"
+
+# Steam (Millennium, thème Material) : la CSS lit ce fichier, en session client comme en boutique.
+[templates.millennium]
+input_path = "~/.config/matugen/templates/millennium.css"
+output_path = "~/.local/share/Steam/millennium/themes/Material-Theme/css/main/colors/matugen.css"
+
+# Même fichier pour l'ancien emplacement des skins Steam : le loader de Material lit /skins/…, que
+# Millennium peut servir depuis steamui/skins selon la version.
+[templates.millennium-steamui]
+input_path = "~/.config/matugen/templates/millennium.css"
+output_path = "~/.local/share/Steam/steamui/skins/Material-Theme/css/main/colors/matugen.css"
+
+# Heroic Games Launcher : même thème que le modèle communautaire Noctalia (heroiclauncher).
+[templates.heroic]
+input_path = "~/.config/matugen/templates/heroic.css"
+output_path = "~/.config/heroic/themes/matugen.css"
+
+# Neovim : palette base16 lue par config/nvim/lua/config/lazy.lua.
+[templates.nvim]
+input_path = "~/.config/matugen/templates/nvim-matugen.lua"
+output_path = "~/.cache/wispernix/nvim/matugen.lua"
+
+# Palette du prompt fish (fichier propre, lu seulement en session Hyprland).
+[templates.fish]
+input_path = "~/.config/matugen/templates/fish-palette.toml"
+output_path = "~/.config/wispernix/palette.toml"

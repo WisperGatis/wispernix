@@ -86,6 +86,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  -- Thème Hyprland mémorisé (Matugen ou palette), pour que Waybar et Rofi suivent ce choix et non Noctalia.
+  hl.exec_cmd("hyprland-theme-apply")
 end)
 
 -- ##########

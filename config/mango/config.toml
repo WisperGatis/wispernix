@@ -79,6 +79,7 @@ tag_num = 10
 
 exec_once = [
     "noctalia",
+    "noctalia-theme-apply",
     "/home/wisp/.local/bin/polkit-gnome-agent",
     'gsettings set org.gnome.desktop.interface cursor-theme "himari"',
     "gsettings set org.gnome.desktop.interface cursor-size 24",

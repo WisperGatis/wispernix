@@ -84,6 +84,9 @@
       vim_mode = true;
       base_keymap = "VSCode";
 
+      # Thème rendu par Noctalia (config/zed/colors/noctalia.json).
+      theme = "Noctalia";
+
       # Charge .envrc quand un projet utilise direnv.
       load_direnv = "shell_hook";
 
@@ -265,6 +268,35 @@
       [theme.templates.user.helix]
       input_path = "templates/helix-theme.toml"
       output_path = "$XDG_CONFIG_HOME/helix/themes/noctalia.toml"
+    '';
+
+    # Neovim : Noctalia écrit la palette base16 que lit autocmds.lua en session Noctalia
+    # (~/.cache/noctalia/nvim/matugen.lua). Même modèle que matugen/templates/nvim-matugen.lua.
+    "noctalia/templates/nvim-colors.lua".source = ../config/matugen/templates/nvim-matugen.lua;
+
+    # Zed : thème "Noctalia" rendu par Noctalia vers ~/.config/zed/themes/noctalia.json.
+    "noctalia/templates/zed-theme.json".source = ../config/zed/colors/noctalia.json;
+
+    # Winc : thème "noctalia" (dark) dans ~/.config/winc/themes/noctalia.json.
+    # Le choix du thème reste dans ~/.config/winc/config.json, géré par Winc lui-même.
+    "noctalia/templates/winc-theme.json".source = ../config/winc/colors/noctalia.json;
+
+    "noctalia/winc.toml".text = ''
+      [theme.templates.user.winc]
+      input_path = "templates/winc-theme.json"
+      output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia.json"
+    '';
+
+    "noctalia/zed.toml".text = ''
+      [theme.templates.user.zed]
+      input_path = "templates/zed-theme.json"
+      output_path = "$XDG_CONFIG_HOME/zed/themes/noctalia.json"
+    '';
+
+    "noctalia/nvim.toml".text = ''
+      [theme.templates.user.nvim]
+      input_path = "templates/nvim-colors.lua"
+      output_path = "$XDG_CACHE_HOME/noctalia/nvim/matugen.lua"
     '';
   };
 }

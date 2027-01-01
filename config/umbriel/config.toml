@@ -37,6 +37,7 @@ show_cheatsheet = false
 # Autostart (same as mango's exec_once)
 autostart = [
   "noctalia",
+  "noctalia-theme-apply",
   "/home/wisp/.local/bin/polkit-gnome-agent",
   "gsettings set org.gnome.desktop.interface cursor-theme 'Aemeath'",
   "gsettings set org.gnome.desktop.interface cursor-size 24",

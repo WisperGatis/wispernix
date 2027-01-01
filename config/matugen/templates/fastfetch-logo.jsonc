@@ -1,0 +1,7 @@
+{
+  "logo": {
+    "color": {
+      "1": "{{colors.primary.default.hex}}"
+    }
+  }
+}

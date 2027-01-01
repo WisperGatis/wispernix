@@ -11,11 +11,11 @@ let
   # Rofi lit le thème et les couleurs générées par Matugen.
   rofiTheme = "${home}/.config/rofi/theme.rasi";
 
-  # Palettes classiques (valeurs des thèmes publiés). Chacune produit colors.css (Waybar)
-  # et colors.rasi (Rofi), avec les mêmes noms que les modèles Matugen.
+  # Palettes classiques : la couleur primary sert de graine à Matugen. Choisir une palette applique donc
+  # un thème Matugen complet à toutes les apps (mode dark par défaut, light si indiqué).
   palettes = {
     catppuccin-mocha = { primary = "#f5e0dc"; on_primary = "#1e1e2e"; surface = "#1e1e2e"; on_surface = "#cdd6f4"; surface_variant = "#313244"; tertiary = "#f9e2af"; error = "#f38ba8"; };
-    catppuccin-latte = { primary = "#dc8a78"; on_primary = "#eff1f5"; surface = "#eff1f5"; on_surface = "#4c4f69"; surface_variant = "#ccd0da"; tertiary = "#df8e1d"; error = "#d20f39"; };
+    catppuccin-latte = { mode = "light"; primary = "#dc8a78"; on_primary = "#eff1f5"; surface = "#eff1f5"; on_surface = "#4c4f69"; surface_variant = "#ccd0da"; tertiary = "#df8e1d"; error = "#d20f39"; };
     gruvbox-dark = { primary = "#fabd2f"; on_primary = "#282828"; surface = "#282828"; on_surface = "#ebdbb2"; surface_variant = "#3c3836"; tertiary = "#b8bb26"; error = "#fb4934"; };
     nord = { primary = "#88c0d0"; on_primary = "#2e3440"; surface = "#2e3440"; on_surface = "#d8dee9"; surface_variant = "#3b4252"; tertiary = "#a3be8c"; error = "#bf616a"; };
     rose-pine = { primary = "#c4a7e7"; on_primary = "#191724"; surface = "#191724"; on_surface = "#e0def4"; surface_variant = "#26233a"; tertiary = "#f6c177"; error = "#eb6f92"; };
@@ -26,36 +26,98 @@ let
     kanagawa-paper = { primary = "#7fb4ca"; on_primary = "#16161d"; surface = "#16161d"; on_surface = "#dcd7ba"; surface_variant = "#2a2a37"; tertiary = "#e6c384"; error = "#e82424"; };
   };
 
-  waybarCss = p: ''
-    @define-color primary ${p.primary};
-    @define-color on_primary ${p.on_primary};
-    @define-color surface ${p.surface};
-    @define-color on_surface ${p.on_surface};
-    @define-color tertiary ${p.tertiary};
-    @define-color error ${p.error};
-  '';
-
-  rofiRasi = p: ''
-    * {
-        primary: ${p.primary};
-        on-primary: ${p.on_primary};
-        surface: ${p.surface};
-        on-surface: ${p.on_surface};
-        surface-variant: ${p.surface_variant};
-    }
-  '';
-
-  paletteDir = pkgs.linkFarm "palettes" (lib.concatLists (lib.mapAttrsToList (slug: p: [
-    { name = "${slug}/colors.css"; path = pkgs.writeText "${slug}-colors.css" (waybarCss p); }
-    { name = "${slug}/colors.rasi"; path = pkgs.writeText "${slug}-colors.rasi" (rofiRasi p); }
-  ]) palettes));
+  # Une graine (seed) et un mode par palette, lus par hyprland-theme-apply.
+  paletteDir = pkgs.linkFarm "palettes" (lib.mapAttrsToList (slug: p: {
+    name = "${slug}/seed";
+    path = pkgs.writeText "${slug}-seed" "seed=${p.primary}\nmode=${p.mode or "dark"}\n";
+  }) palettes);
 
   thumbnailPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
+
+  # Sessions Noctalia (Umbriel, Mango, driftwm) : au login, demande à Noctalia de re-rendre ses modèles
+  # (matugen/templates) pour que Waybar-less apps (Steam, Heroic, tmux, ...) suivent son thème, pas celui de Hyprland.
+  # Noctalia peut mettre quelques secondes à répondre, donc on réessaie jusqu'à 30 s.
+  noctaliaThemeApply = pkgs.writeShellApplication {
+    name = "noctalia-theme-apply";
+    runtimeInputs = [ pkgs.coreutils pkgs.gnused pkgs.glib ];
+    text = ''
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+      applied=0
+      for _ in $(seq 1 30); do
+        if noctalia msg templates-apply >/dev/null 2>&1; then
+          applied=1
+          break
+        fi
+        sleep 1
+      done
+      if [ "$applied" = 0 ]; then
+        echo "noctalia-theme-apply: Noctalia n'a pas répondu" >&2
+        exit 1
+      fi
+      # Clair/sombre selon le thème Noctalia (fond WezTerm, rendu par Noctalia), pour que les apps
+      # non thémées ne restent pas sur le mode clair laissé par Hyprland.
+      bg=$(sed -n 's/.*background = "#\([0-9a-fA-F]\{6\}\)".*/\1/p' "$HOME/.config/wezterm/colors/noctalia.lua" | head -1)
+      cs=prefer-dark
+      if [ -n "$bg" ]; then
+        r=$((16#''${bg:0:2})); g=$((16#''${bg:2:2})); b=$((16#''${bg:4:2}))
+        if [ $(( (299 * r + 587 * g + 114 * b) / 1000 )) -gt 128 ]; then cs=prefer-light; fi
+      fi
+      gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Zed : son thème de base (clair/sombre) suit la même luminosité, sinon onglets et gouttière restent sombres.
+      zed_theme="$HOME/.config/zed/themes/noctalia.json"
+      if [ -f "$zed_theme" ]; then
+        app=dark
+        if [ "$cs" = prefer-light ]; then app=light; fi
+        sed -i "s/\"appearance\": \"[a-z]*\"/\"appearance\": \"$app\"/" "$zed_theme"
+      fi
+    '';
+  };
+
+  #Dernier thème choisi dans la session Hyprland (mode Matugen + fond, ou palette). Propre à Hyprland :
+  # les sessions Noctalia ne le lisent pas et gardent le thème de Noctalia.
+  themeStateFile = "$HOME/.local/state/wispernix/hyprland-theme";
+
+  # Réapplique le thème Hyprland mémorisé : au démarrage de Hyprland et après chaque choix dans wallpaper-menu.
+  themeApply = pkgs.writeShellApplication {
+    name = "hyprland-theme-apply";
+    runtimeInputs = [ pkgs.matugen pkgs.coreutils pkgs.gnused pkgs.procps pkgs.glib ];
+    text = ''
+      state_file="${themeStateFile}"
+      [ -f "$state_file" ] || exit 0
+      mode=$(sed -n 's/^mode=//p' "$state_file")
+      wallpaper=$(sed -n 's/^wallpaper=//p' "$state_file")
+      palette=$(sed -n 's/^palette=//p' "$state_file")
+      scheme=""
+      if [ -n "$mode" ]; then
+        [ -f "$wallpaper" ] || exit 0
+        matugen image "$wallpaper" --mode "$mode"
+        scheme=$mode
+      elif [ -n "$palette" ] && [ -f "${paletteDir}/$palette/seed" ]; then
+        seed=$(sed -n 's/^seed=//p' "${paletteDir}/$palette/seed")
+        pmode=$(sed -n 's/^mode=//p' "${paletteDir}/$palette/seed")
+        matugen color hex "$seed" --mode "$pmode"
+        scheme=$pmode
+      fi
+      # Clair/sombre pour les apps qui suivent la préférence système (Helium/Chromium, GTK, portails).
+      if [ "$scheme" = light ]; then cs=prefer-light; else cs=prefer-dark; fi
+      # Le schéma org.gnome.desktop.interface n'est pas toujours installé : on pointe vers celui de nixpkgs.
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+      gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Zed : base clair/sombre alignée sur le thème Hyprland (même fichier que Noctalia).
+      zed_theme="$HOME/.config/zed/themes/noctalia.json"
+      if [ -f "$zed_theme" ]; then
+        app=dark
+        if [ "$cs" = prefer-light ]; then app=light; fi
+        sed -i "s/\"appearance\": \"[a-z]*\"/\"appearance\": \"$app\"/" "$zed_theme"
+      fi
+      pkill -SIGUSR2 waybar || true
+    '';
+  };
 
   # Fond d'écran : choix du thème (Matugen clair/sombre ou palette), puis image en grille de miniatures.
   wallpaperMenu = pkgs.writeShellApplication {
     name = "wallpaper-menu";
-    runtimeInputs = [ rofi pkgs.awww pkgs.matugen pkgs.findutils pkgs.coreutils ];
+    runtimeInputs = [ rofi pkgs.awww pkgs.findutils pkgs.coreutils themeApply ];
     text = ''
       grid='listview { columns: 4; lines: 3; } element { orientation: vertical; } element-icon { size: 9em; }'
       # Génération en arrière-plan pendant le choix du thème, sans retarder le menu.
@@ -73,14 +135,15 @@ let
       [ -n "$img" ] || exit 0
       path="${wallpaperDir}/$img"
       awww img "$path" --transition-type grow
+      state_file="${themeStateFile}"
+      mkdir -p "$(dirname "$state_file")"
       if [ -n "$mode" ]; then
-        matugen image "$path" --mode "$mode"
+        printf 'mode=%s\nwallpaper=%s\n' "$mode" "$path" > "$state_file"
       else
         [ -d "${paletteDir}/$theme" ] || exit 1
-        install -D -m 644 "${paletteDir}/$theme/colors.css" "$HOME/.config/waybar/colors.css"
-        install -D -m 644 "${paletteDir}/$theme/colors.rasi" "$HOME/.config/rofi/colors.rasi"
+        printf 'palette=%s\n' "$theme" > "$state_file"
       fi
-      pkill -SIGUSR2 waybar || true
+      hyprland-theme-apply
     '';
   };
 
@@ -390,6 +453,22 @@ in
   xdg.configFile."matugen/config.toml".source = ../config/matugen/config.toml;
   xdg.configFile."matugen/templates/waybar.css".source = ../config/matugen/templates/waybar.css;
   xdg.configFile."matugen/templates/rofi.rasi".source = ../config/matugen/templates/rofi.rasi;
+  xdg.configFile."matugen/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;
+  xdg.configFile."matugen/templates/fastfetch-logo.jsonc".source = ../config/matugen/templates/fastfetch-logo.jsonc;
+  xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
+  xdg.configFile."matugen/templates/heroic.css".source = ../config/matugen/templates/heroic.css;
+  xdg.configFile."matugen/templates/millennium.css".source = ../config/matugen/templates/millennium.css;
+  xdg.configFile."matugen/templates/nvim-matugen.lua".source = ../config/matugen/templates/nvim-matugen.lua;
+  # Modèles Noctalia réutilisés par Matugen : copiés dans ~/.config/matugen/templates pour que Matugen
+  # ne dépende plus de ~/.config/noctalia (un fichier manquant faisait échouer toute la passe).
+  xdg.configFile."matugen/templates/wezterm-colors.lua".source = config.xdg.configFile."noctalia/templates/wezterm-colors.lua".source;
+  xdg.configFile."matugen/templates/zed-theme.json".source = config.xdg.configFile."noctalia/templates/zed-theme.json".source;
+  xdg.configFile."matugen/templates/vesktop-noctalia.css".source = ../config/matugen/templates/vesktop-noctalia.css;
+  xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
+  xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
+  xdg.configFile."matugen/templates/zellij-theme.kdl".source = config.xdg.configFile."noctalia/templates/zellij-theme.kdl".source;
+  # Dossier des thèmes Heroic, créé d'avance pour que matugen puisse y écrire avant le premier lancement de Heroic.
+  xdg.configFile."heroic/themes/.keep".text = "";
 
   # Verrouillage et veille : hyprlock verrouille, hypridle éteint l'écran puis verrouille.
   programs.hyprlock.enable = true;
@@ -420,6 +499,8 @@ in
 
   home.packages = [
     wallpaperMenu
+    themeApply
+    noctaliaThemeApply
     clipboardMenu
     sessionMenu
     screenshot
