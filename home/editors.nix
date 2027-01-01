@@ -84,6 +84,9 @@
       vim_mode = true;
       base_keymap = "VSCode";
 
+      # Thème rendu par Noctalia (config/zed/colors/noctalia.json).
+      theme = "Noctalia";
+
       # Charge .envrc quand un projet utilise direnv.
       load_direnv = "shell_hook";
 
@@ -270,6 +273,15 @@
     # Neovim : Noctalia écrit la palette base16 que lit autocmds.lua en session Noctalia
     # (~/.cache/noctalia/nvim/matugen.lua). Même modèle que matugen/templates/nvim-matugen.lua.
     "noctalia/templates/nvim-colors.lua".source = ../config/matugen/templates/nvim-matugen.lua;
+
+    # Zed : thème "Noctalia" rendu par Noctalia vers ~/.config/zed/themes/noctalia.json.
+    "noctalia/templates/zed-theme.json".source = ../config/zed/colors/noctalia.json;
+
+    "noctalia/zed.toml".text = ''
+      [theme.templates.user.zed]
+      input_path = "templates/zed-theme.json"
+      output_path = "$XDG_CONFIG_HOME/zed/themes/noctalia.json"
+    '';
 
     "noctalia/nvim.toml".text = ''
       [theme.templates.user.nvim]
