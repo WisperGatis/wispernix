@@ -287,6 +287,15 @@
       output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia.json"
     '';
 
+    # Vesktop (Discord) : thème "noctalia.css" dans ~/.config/vesktop/themes, à activer une fois dans Vesktop.
+    "noctalia/templates/vesktop-theme.css".source = ../config/vesktop/colors/noctalia.css;
+
+    "noctalia/vesktop.toml".text = ''
+      [theme.templates.user.vesktop]
+      input_path = "templates/vesktop-theme.css"
+      output_path = "$XDG_CONFIG_HOME/vesktop/themes/noctalia.css"
+    '';
+
     "noctalia/zed.toml".text = ''
       [theme.templates.user.zed]
       input_path = "templates/zed-theme.json"

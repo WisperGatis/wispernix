@@ -463,6 +463,7 @@ in
   # ne dépende plus de ~/.config/noctalia (un fichier manquant faisait échouer toute la passe).
   xdg.configFile."matugen/templates/wezterm-colors.lua".source = config.xdg.configFile."noctalia/templates/wezterm-colors.lua".source;
   xdg.configFile."matugen/templates/zed-theme.json".source = config.xdg.configFile."noctalia/templates/zed-theme.json".source;
+  xdg.configFile."matugen/templates/vesktop-noctalia.css".source = config.xdg.configFile."noctalia/templates/vesktop-theme.css".source;
   xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
   xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
   xdg.configFile."matugen/templates/zellij-theme.kdl".source = config.xdg.configFile."noctalia/templates/zellij-theme.kdl".source;

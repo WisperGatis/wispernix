@@ -18,6 +18,10 @@ output_path = "~/.config/rofi/colors.rasi"
 input_path = "~/.config/matugen/templates/zed-theme.json"
 output_path = "~/.config/zed/themes/noctalia.json"
 
+[templates.vesktop]
+input_path = "~/.config/matugen/templates/vesktop-noctalia.css"
+output_path = "~/.config/vesktop/themes/noctalia.css"
+
 [templates.wezterm]
 input_path = "~/.config/matugen/templates/wezterm-colors.lua"
 output_path = "~/.config/wezterm/colors/noctalia.lua"
