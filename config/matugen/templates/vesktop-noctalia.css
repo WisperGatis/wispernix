@@ -3,7 +3,11 @@
  * @author Noctalia (Matugen)
  * @description Couleurs Discord rendues par Noctalia / Matugen (géré par home/hyprland.nix et home/editors.nix).
  */
-:root {
+:root,
+.theme-dark,
+.theme-light,
+.theme-darker,
+.theme-midnight {
   --background-primary: {{colors.surface.default.hex}};
   --background-secondary: {{colors.surface_container_low.default.hex}};
   --background-secondary-alt: {{colors.surface_container_low.default.hex}};
