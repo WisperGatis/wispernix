@@ -56,6 +56,11 @@ output_path = "~/.local/share/Steam/steamui/skins/Material-Theme/css/main/colors
 input_path = "~/.config/matugen/templates/heroic.css"
 output_path = "~/.config/heroic/themes/matugen.css"
 
+# Neovim : palette base16 lue par config/nvim/lua/config/lazy.lua.
+[templates.nvim]
+input_path = "~/.config/matugen/templates/nvim-matugen.lua"
+output_path = "~/.cache/noctalia/nvim/matugen.lua"
+
 # Palette du prompt fish (fichier propre, lu seulement en session Hyprland).
 [templates.fish]
 input_path = "~/.config/matugen/templates/fish-palette.toml"

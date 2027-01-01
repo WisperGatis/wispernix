@@ -59,21 +59,27 @@ let
   # Réapplique le thème Hyprland mémorisé : au démarrage de Hyprland et après chaque choix dans wallpaper-menu.
   themeApply = pkgs.writeShellApplication {
     name = "hyprland-theme-apply";
-    runtimeInputs = [ pkgs.matugen pkgs.coreutils pkgs.gnused pkgs.procps ];
+    runtimeInputs = [ pkgs.matugen pkgs.coreutils pkgs.gnused pkgs.procps pkgs.glib ];
     text = ''
       state_file="${themeStateFile}"
       [ -f "$state_file" ] || exit 0
       mode=$(sed -n 's/^mode=//p' "$state_file")
       wallpaper=$(sed -n 's/^wallpaper=//p' "$state_file")
       palette=$(sed -n 's/^palette=//p' "$state_file")
+      scheme=""
       if [ -n "$mode" ]; then
         [ -f "$wallpaper" ] || exit 0
         matugen image "$wallpaper" --mode "$mode"
+        scheme=$mode
       elif [ -n "$palette" ] && [ -f "${paletteDir}/$palette/seed" ]; then
         seed=$(sed -n 's/^seed=//p' "${paletteDir}/$palette/seed")
         pmode=$(sed -n 's/^mode=//p' "${paletteDir}/$palette/seed")
         matugen color hex "$seed" --mode "$pmode"
+        scheme=$pmode
       fi
+      # Clair/sombre pour les apps qui suivent la préférence système (Helium/Chromium, GTK, portails).
+      if [ "$scheme" = light ]; then cs=prefer-light; else cs=prefer-dark; fi
+      gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
       pkill -SIGUSR2 waybar || true
     '';
   };
@@ -422,6 +428,7 @@ in
   xdg.configFile."matugen/templates/fish-palette.toml".source = ../config/matugen/templates/fish-palette.toml;
   xdg.configFile."matugen/templates/heroic.css".source = ../config/matugen/templates/heroic.css;
   xdg.configFile."matugen/templates/millennium.css".source = ../config/matugen/templates/millennium.css;
+  xdg.configFile."matugen/templates/nvim-matugen.lua".source = ../config/matugen/templates/nvim-matugen.lua;
   # Modèles Noctalia réutilisés par Matugen : copiés dans ~/.config/matugen/templates pour que Matugen
   # ne dépende plus de ~/.config/noctalia (un fichier manquant faisait échouer toute la passe).
   xdg.configFile."matugen/templates/wezterm-colors.lua".source = config.xdg.configFile."noctalia/templates/wezterm-colors.lua".source;
