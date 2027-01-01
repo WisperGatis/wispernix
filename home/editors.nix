@@ -266,5 +266,15 @@
       input_path = "templates/helix-theme.toml"
       output_path = "$XDG_CONFIG_HOME/helix/themes/noctalia.toml"
     '';
+
+    # Neovim : Noctalia écrit la palette base16 que lit autocmds.lua en session Noctalia
+    # (~/.cache/noctalia/nvim/matugen.lua). Même modèle que matugen/templates/nvim-matugen.lua.
+    "noctalia/templates/nvim-colors.lua".source = ../config/matugen/templates/nvim-matugen.lua;
+
+    "noctalia/nvim.toml".text = ''
+      [theme.templates.user.nvim]
+      input_path = "templates/nvim-colors.lua"
+      output_path = "$XDG_CACHE_HOME/noctalia/nvim/matugen.lua"
+    '';
   };
 }
