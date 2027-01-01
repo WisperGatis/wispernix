@@ -1,0 +1,18 @@
+# Généré par Matugen (thème Hyprland) : couleurs du prompt et de la coloration fish.
+# Même format que [palettes.noctalia] de starship.toml, mais dans son propre fichier,
+# que Noctalia ne réécrit pas. Lu par config/fish/functions/_wp_palette.fish.
+[palettes.noctalia]
+blue = "{{colors.primary.default.hex}}"
+red = "{{colors.error.default.hex}}"
+green = "{{colors.tertiary.default.hex}}"
+yellow = "{{colors.tertiary.default.hex}}"
+mauve = "{{colors.primary.default.hex}}"
+pink = "{{colors.primary.default.hex}}"
+peach = "{{colors.tertiary.default.hex}}"
+teal = "{{colors.primary.default.hex}}"
+sky = "{{colors.primary.default.hex}}"
+lavender = "{{colors.primary.default.hex}}"
+base = "{{colors.surface.default.hex}}"
+text = "{{colors.on_surface.default.hex}}"
+subtext0 = "{{colors.on_surface.default.hex}}"
+surface1 = "{{colors.surface_variant.default.hex}}"

@@ -4,6 +4,11 @@
 # the wallpaper theme without a restart, at the cost of one stat per prompt.
 function _wp_palette --description "Load the Noctalia palette (cached by mtime)"
     set -l file $HOME/.config/starship.toml
+    # Session Hyprland : palette du thème Hyprland (fichier propre, que Noctalia ne touche pas).
+    # Sessions Noctalia : starship.toml, comme avant.
+    if set -q HYPRLAND_INSTANCE_SIGNATURE; or string match -q '*Hyprland*' -- "$XDG_CURRENT_DESKTOP"
+        test -r $HOME/.config/wispernix/palette.toml; and set file $HOME/.config/wispernix/palette.toml
+    end
     set -l stamp none
     test -r $file; and set stamp (path mtime $file)
     test "$stamp" = "$__wp_palette_stamp"; and return 0
