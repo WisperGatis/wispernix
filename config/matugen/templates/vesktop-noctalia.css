@@ -37,4 +37,22 @@
   --input-background: {{colors.surface_container.default.hex}};
   --scrollbar-thin-thumb: {{colors.outline.default.hex}};
   --scrollbar-thin-track: transparent;
+  --text-positive: {{colors.tertiary.default.hex}};
+  --text-warning: {{colors.secondary.default.hex}};
+  --text-danger: {{colors.error.default.hex}};
+  --text-brand: {{colors.primary.default.hex}};
+  --text-link-low: {{colors.primary.default.hex}};
+  --brand-500: {{colors.primary.default.hex}};
+  --brand-560: {{colors.primary.default.hex}};
+  --background-mentioned-hovered: {{colors.secondary_container.default.hex}};
+  --background-modifier-accent: {{colors.outline_variant.default.hex}};
+  --chat-background: {{colors.surface.default.hex}};
+  --background-base-lower: {{colors.surface_container_lowest.default.hex}};
+  --background-base-lowest: {{colors.surface_container_lowest.default.hex}};
+  --deprecated-store-bg: {{colors.surface_container_low.default.hex}};
+  --deprecated-panel-background: {{colors.surface_container_low.default.hex}};
+  --deprecated-text-input-bg: {{colors.surface_container.default.hex}};
+  --deprecated-text-input-border: {{colors.outline.default.hex}};
+  --scrollbar-auto-thumb: {{colors.outline.default.hex}};
+  --scrollbar-auto-track: transparent;
 }
