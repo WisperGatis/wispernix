@@ -59,6 +59,42 @@
   --deprecated-text-input-border: {{colors.outline.default.hex}};
   --scrollbar-auto-thumb: {{colors.outline.default.hex}};
   --scrollbar-auto-track: transparent;
+  /* Accents : palette primary (couleur d'accent du thème), comme la couleur de marque de Discord. */
+  --background-brand: {{colors.primary.default.hex}};
+  --control-primary-background-default: {{colors.primary.default.hex}};
+  --control-primary-background-hover: {{colors.primary.default.hex}};
+  --control-primary-background-active: {{colors.primary.default.hex}};
+  --control-brand-foreground: {{colors.on_primary.default.hex}};
+  --control-brand-foreground-new: {{colors.on_primary.default.hex}};
+  --control-connect-background-default: {{colors.primary.default.hex}};
+  --control-connect-background-hover: {{colors.primary.default.hex}};
+  --control-connect-background-active: {{colors.primary.default.hex}};
+  --text-link: {{colors.primary.default.hex}};
+  --text-feedback-info: {{colors.primary.default.hex}};
+  --mention-foreground: {{colors.primary.default.hex}};
+  --brand-260: {{colors.primary.default.hex}};
+  --brand-360: {{colors.primary.default.hex}};
+  --blurple-50: {{colors.primary_container.default.hex}};
+  --badge-background-default: {{colors.primary.default.hex}};
+  --checkbox-background-selected-default: {{colors.primary.default.hex}};
+  --checkbox-background-selected-hover: {{colors.primary.default.hex}};
+  --radio-background-selected-default: {{colors.primary.default.hex}};
+  --radio-background-selected-hover: {{colors.primary.default.hex}};
+  --switch-background-selected-default: {{colors.primary.default.hex}};
+  --switch-background-selected-hover: {{colors.primary.default.hex}};
+  --input-border-active: {{colors.primary.default.hex}};
+  --reaction-border-reacted-default: {{colors.primary.default.hex}};
+  --chat-background-default: {{colors.surface.default.hex}};
+  --channels-default: {{colors.on_surface_variant.default.hex}};
+  --channel-icon: {{colors.on_surface_variant.default.hex}};
+  --background-surface-high: {{colors.surface_container_high.default.hex}};
+  --background-surface-higher: {{colors.surface_container_highest.default.hex}};
+  --background-surface-highest: {{colors.surface_container_highest.default.hex}};
+  --background-mod-subtle: {{colors.surface_container.default.hex}};
+  --background-mod-normal: {{colors.surface_container_high.default.hex}};
+  --background-mod-strong: {{colors.surface_container_highest.default.hex}};
+  --background-mod-muted: {{colors.outline_variant.default.hex}};
+  --card-background-default: {{colors.surface_container.default.hex}};
 }
 
 /* Discord ajoute des dégradés sombres (images de fond) au chat et aux calques .theme-darker : on les retire. */
