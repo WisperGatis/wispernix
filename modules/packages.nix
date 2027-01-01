@@ -282,7 +282,7 @@
     proton-vpn
     softether
     anydesk
-    parsec-bin
+    #parsec-bin
 
     # -- Auth --------------------------------------------------------
     
