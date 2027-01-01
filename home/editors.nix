@@ -277,6 +277,16 @@
     # Zed : thème "Noctalia" rendu par Noctalia vers ~/.config/zed/themes/noctalia.json.
     "noctalia/templates/zed-theme.json".source = ../config/zed/colors/noctalia.json;
 
+    # Winc : thème "noctalia" (dark) dans ~/.config/winc/themes/noctalia.json.
+    # Le choix du thème reste dans ~/.config/winc/config.json, géré par Winc lui-même.
+    "noctalia/templates/winc-theme.json".source = ../config/winc/colors/noctalia.json;
+
+    "noctalia/winc.toml".text = ''
+      [theme.templates.user.winc]
+      input_path = "templates/winc-theme.json"
+      output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia.json"
+    '';
+
     "noctalia/zed.toml".text = ''
       [theme.templates.user.zed]
       input_path = "templates/zed-theme.json"
