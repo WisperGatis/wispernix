@@ -103,6 +103,11 @@ let
       # Le schéma org.gnome.desktop.interface n'est pas toujours installé : on pointe vers celui de nixpkgs.
       export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Helium : couleur du navigateur (politique machine), via le script racine autorisé par sudo.
+      helium_color="$HOME/.config/wispernix/helium-theme/color.txt"
+      if [ -f "$helium_color" ]; then
+        sudo -n helium-theme-policy "$(tr -d '[:space:]' < "$helium_color")" || echo "hyprland-theme-apply: couleur Helium non appliquée (sudo)" >&2
+      fi
       # Zed : base clair/sombre alignée sur le thème Hyprland (même fichier que Noctalia).
       zed_theme="$HOME/.config/zed/themes/noctalia.json"
       if [ -f "$zed_theme" ]; then
@@ -465,6 +470,7 @@ in
   xdg.configFile."matugen/templates/zed-theme.json".source = config.xdg.configFile."noctalia/templates/zed-theme.json".source;
   xdg.configFile."matugen/templates/helium-manifest.json".source = config.xdg.configFile."noctalia/templates/helium-manifest.json".source;
   xdg.configFile."wispernix/helium-theme/.keep".text = "";
+  xdg.configFile."matugen/templates/helium-color.txt".source = ../config/helium/colors/color.txt;
   xdg.configFile."matugen/templates/vesktop-noctalia.css".source = ../config/matugen/templates/vesktop-noctalia.css;
   xdg.configFile."matugen/templates/rio-theme.toml".source = config.xdg.configFile."noctalia/templates/rio-theme.toml".source;
   xdg.configFile."matugen/templates/helix-theme.toml".source = config.xdg.configFile."noctalia/templates/helix-theme.toml".source;
