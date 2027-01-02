@@ -63,6 +63,10 @@ let
         if [ $(( (299 * r + 587 * g + 114 * b) / 1000 )) -gt 128 ]; then cs=prefer-light; fi
       fi
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
+      # Helium : la couleur de Noctalia remplace celle de Hyprland (politique machine partagée).
+      if [ -n "$bg" ]; then
+        sudo -n helium-theme-policy "#$bg" || echo "noctalia-theme-apply: couleur Helium non appliquée (sudo)" >&2
+      fi
       # Zed : son thème de base (clair/sombre) suit la même luminosité, sinon onglets et gouttière restent sombres.
       zed_theme="$HOME/.config/zed/themes/noctalia.json"
       if [ -f "$zed_theme" ]; then
