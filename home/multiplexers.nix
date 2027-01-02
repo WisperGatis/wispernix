@@ -220,9 +220,7 @@
       [theme.templates.user.tmux-live]
       input_path = "templates/tmux.conf"
       output_path = "$XDG_CONFIG_HOME/tmux/themes/noctalia.conf"
-      post_hook = "${pkgs.writeShellScript "tmux-theme-reload" ''
-        ${pkgs.tmux}/bin/tmux source-file "$HOME/.config/tmux/tmux.conf" 2>/dev/null || true
-      ''}"
+      post_hook = "${pkgs.writeShellScript "tmux-theme-reload" (builtins.readFile ../config/tmux/reload-theme.sh)}"
     '';
   };
 }
