@@ -65,7 +65,7 @@ let
       gsettings set org.gnome.desktop.interface color-scheme "$cs" || true
       # Helium : la couleur de Noctalia remplace celle de Hyprland (politique machine partagée).
       if [ -n "$bg" ]; then
-        sudo -n helium-theme-policy "#$bg" || echo "noctalia-theme-apply: couleur Helium non appliquée (sudo)" >&2
+        /run/wrappers/bin/sudo -n /run/current-system/sw/bin/helium-theme-policy "#$bg" || echo "noctalia-theme-apply: couleur Helium non appliquée (sudo)" >&2
       fi
       # Zed : son thème de base (clair/sombre) suit la même luminosité, sinon onglets et gouttière restent sombres.
       zed_theme="$HOME/.config/zed/themes/noctalia.json"
@@ -110,7 +110,7 @@ let
       # Helium : couleur du navigateur (politique machine), via le script racine autorisé par sudo.
       helium_color="$HOME/.config/wispernix/helium-theme/color.txt"
       if [ -f "$helium_color" ]; then
-        sudo -n helium-theme-policy "$(tr -d '[:space:]' < "$helium_color")" || echo "hyprland-theme-apply: couleur Helium non appliquée (sudo)" >&2
+        /run/wrappers/bin/sudo -n /run/current-system/sw/bin/helium-theme-policy "$(tr -d '[:space:]' < "$helium_color")" || echo "hyprland-theme-apply: couleur Helium non appliquée (sudo)" >&2
       fi
       # Zed : base clair/sombre alignée sur le thème Hyprland (même fichier que Noctalia).
       zed_theme="$HOME/.config/zed/themes/noctalia.json"
