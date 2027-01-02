@@ -17,7 +17,7 @@ let
         tmp="$dir/.wispernix-theme.tmp"
         printf '{"BrowserThemeColor": "%s"}\n' "$color" > "$tmp"
         chmod 0644 "$tmp"
-        mv -f "$tmp" "$dir/noctalia-color.json"
+        mv -f "$tmp" "$dir/wispernix-theme.json"
       done
     '';
   };
