@@ -29,11 +29,24 @@ if state then
   if saved then shader = saved end
 end
 
+-- Couleurs des bordures : générées par Noctalia (config/hyprland/themes/noctalia-colors.lua).
+-- Si le fichier manque, on garde un gris neutre.
+local function noctalia_border(key, fallback)
+  local ok, c = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/noctalia-colors.lua")
+  if not ok or type(c) ~= "table" or type(c[key]) ~= "string" then return fallback end
+  -- Hex "#rrggbb" -> "0xffrrggbb" (format accepté par Hyprland).
+  return "0xff" .. c[key]:sub(2)
+end
+
 hl.config({
   general = {
     gaps_in = 5,
     gaps_out = 10,
     border_size = 3,
+    col = {
+      active_border = noctalia_border("active", "0xffcdd6f4"),
+      inactive_border = noctalia_border("inactive", "0xff45475a"),
+    },
   },
   decoration = {
     rounding = 0,
