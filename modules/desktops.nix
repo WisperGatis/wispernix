@@ -108,6 +108,14 @@
   # (shims cargo/rustc sans toolchain) masque le rustc de nixpkgs.
   # → on pointe cargo explicitement vers le rustc Nix (RUSTC) et on ajoute
   #   ~/.cargo/bin au PATH via extraInit (shell, donc $PATH bien développé).
+  # Qt (Prism Launcher, etc.) : qt6ct pilote les couleurs, et Noctalia écrit la palette.
+  # Umbriel et driftwm le réglaient déjà dans leur propre env ; ici la session Hyprland
+  # (greetd, sans env) l'obtient via PAM, donc aussi les apps lancées par Noctalia.
+  qt = {
+    enable = true;
+    platformTheme = "qt6ct";
+  };
+
   environment.sessionVariables = {
     RUSTC = "${pkgs.rustc}/bin/rustc";
     RUSTDOC = "${pkgs.rustc}/bin/rustdoc";
