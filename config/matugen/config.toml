@@ -22,6 +22,10 @@ output_path = "~/.config/zed/themes/noctalia.json"
 input_path = "~/.config/matugen/templates/vesktop-noctalia.css"
 output_path = "~/.config/vesktop/themes/noctalia.theme.css"
 
+[templates.helium]
+input_path = "~/.config/matugen/templates/helium-manifest.json"
+output_path = "~/.config/wispernix/helium-theme/manifest.json"
+
 [templates.wezterm]
 input_path = "~/.config/matugen/templates/wezterm-colors.lua"
 output_path = "~/.config/wezterm/colors/noctalia.lua"
