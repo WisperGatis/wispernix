@@ -207,6 +207,7 @@
     thunar
     yazi
     unstable.superfile
+    pkgs.hyprfm
 
     # -- Browsers ----------------------------------------------------
 

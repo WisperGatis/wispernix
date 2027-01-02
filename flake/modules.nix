@@ -65,6 +65,7 @@
     # Provides pkgs.cachyosKernels.* (binary-cache friendly).
     inputs.nix-cachyos-kernel.overlays.pinned
     inputs.opera-flake.overlays.default
+    inputs.hyprfm.overlays.default
     # Twintail launcher: pnpm deps need fetcherVersion 4 to build.
     (final: prev: {
       # 26.11 a bumpé pnpm dans nixpkgs, ce qui change la sortie de

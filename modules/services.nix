@@ -4,6 +4,9 @@
 
   services.printing.enable = true;
 
+  #Needed for hyprfm
+  services.gvfs.enable = true;
+
   services.openssh = {
     enable = true;
     openFirewall = false;

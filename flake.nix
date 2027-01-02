@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    hyprfm = {
+      url = "github:soyeb-jim285/hyprfm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     #grok-build-nix = {
     # url = "github:gesop0n/grok-build-nix";
     # inputs.nixpkgs.follows = "nixpkgs";
