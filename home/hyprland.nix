@@ -451,6 +451,14 @@ in
 
   # Matugen : modèles pour Waybar et Rofi.
   xdg.configFile."matugen/config.toml".source = ../config/matugen/config.toml;
+  # Noctalia rend les couleurs des bordures Hyprland (config/hyprland/themes) et recharge la config.
+  xdg.configFile."noctalia/templates/hyprland-colors.lua".source = ../config/hyprland/themes/noctalia-colors.lua;
+  xdg.configFile."noctalia/hyprland.toml".text = ''
+    [theme.templates.user.hyprland]
+    input_path = "templates/hyprland-colors.lua"
+    output_path = "$XDG_CONFIG_HOME/hypr/noctalia-colors.lua"
+    post_hook = "${pkgs.unstable.hyprland}/bin/hyprctl reload"
+  '';
   xdg.configFile."matugen/templates/waybar.css".source = ../config/matugen/templates/waybar.css;
   xdg.configFile."matugen/templates/rofi.rasi".source = ../config/matugen/templates/rofi.rasi;
   xdg.configFile."matugen/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;

@@ -112,6 +112,10 @@
     RUSTC = "${pkgs.rustc}/bin/rustc";
     RUSTDOC = "${pkgs.rustc}/bin/rustdoc";
   };
+  # Qt (Prism Launcher, etc.) : qt6ct pilote les couleurs, et Noctalia écrit la palette.
+  # cosmic fait exporter qt5ct par qt.nix (environment.variables, priorité normale) : on force
+  # qt6ct à ce niveau, où se fait le conflit. Umbriel et driftwm le règlent déjà dans leur env.
+  environment.variables.QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
   environment.extraInit = ''
     export PATH="$HOME/.cargo/bin:$PATH"
   '';

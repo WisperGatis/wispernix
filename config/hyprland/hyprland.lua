@@ -29,11 +29,24 @@ if state then
   if saved then shader = saved end
 end
 
+-- Couleurs des bordures : générées par Noctalia (config/hyprland/themes/noctalia-colors.lua).
+-- Si le fichier manque, on garde un gris neutre.
+local function noctalia_border(key, fallback)
+  local ok, c = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/noctalia-colors.lua")
+  if not ok or type(c) ~= "table" or type(c[key]) ~= "string" then return fallback end
+  -- Hex "#rrggbb" -> "0xffrrggbb" (format accepté par Hyprland).
+  return "0xff" .. c[key]:sub(2)
+end
+
 hl.config({
   general = {
     gaps_in = 5,
     gaps_out = 10,
     border_size = 3,
+    col = {
+      active_border = noctalia_border("active", "0xffcdd6f4"),
+      inactive_border = noctalia_border("inactive", "0xff45475a"),
+    },
   },
   decoration = {
     rounding = 0,
@@ -77,25 +90,31 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "snap",
 -- ##########
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("swaync")
-  hl.exec_cmd("waybar")
+  -- Noctalia remplace Waybar (barre) et swaync (notifications) pour le test.
+  -- Waybar reste dans home/waybar.nix, non lancé ici. Pour revenir : restaurer ces deux lignes.
+  hl.exec_cmd("noctalia")
   hl.exec_cmd("awww-daemon")
   hl.exec_cmd("/home/wisp/.local/bin/polkit-gnome-agent")
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'remielle_black'")
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  -- Thème Hyprland mémorisé (Matugen ou palette), pour que Waybar et Rofi suivent ce choix et non Noctalia.
-  hl.exec_cmd("hyprland-theme-apply")
+  -- Thème : Noctalia rend ses modèles (matugen/templates), comme dans les sessions Umbriel.
+  hl.exec_cmd("noctalia-theme-apply")
 end)
 
 -- ##########
 -- Raccourcis (identiques à Mango)
 -- ##########
 
-hl.bind("SUPER + space", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind("SUPER + v", hl.dsp.exec_cmd("clipboard-menu"))
-hl.bind("SUPER + n", hl.dsp.exec_cmd("swaync-client -t -sw"))
+-- Raccourcis Noctalia, repris de config/umbriel/config.toml.
+hl.bind("SUPER + space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER + e", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+hl.bind("SUPER + o", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
+hl.bind("SUPER + v", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
+hl.bind("SUPER + n", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/notes:panel"))
+hl.bind("SUPER + SHIFT + w", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("noctalia msg session-menu-toggle"))
 hl.bind("SUPER + period", hl.dsp.exec_cmd("rofi -show emoji -modi emoji"))
 
 -- ##########
@@ -171,11 +190,10 @@ end
 -- ##########
 
 hl.bind("SUPER + t", hl.dsp.exec_cmd("kitty || alacritty || ghostty || foot"))
-hl.bind("Print", hl.dsp.exec_cmd("screenshot region"))
+hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd("screenshot full"))
 hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("screenshot menu"))
-hl.bind("SUPER + SHIFT + r", hl.dsp.exec_cmd("screen-record toggle"))
-hl.bind("SUPER + w", hl.dsp.exec_cmd("wallpaper-menu"))
+hl.bind("SUPER + SHIFT + r", hl.dsp.exec_cmd("noctalia msg plugin noctalia/screen_recorder:service all toggle"))
 hl.bind("SUPER + c", hl.dsp.exec_cmd("shader-menu"))
 hl.bind("SUPER + SHIFT + c", hl.dsp.exec_cmd("shader-menu off"))
 hl.bind("SUPER + l", hl.dsp.exec_cmd("hyprlock"))

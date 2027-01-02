@@ -212,5 +212,15 @@
       input_path = "templates/zellij-theme.kdl"
       output_path = "$XDG_CONFIG_HOME/zellij/themes/noctalia.kdl"
     '';
+
+    # tmux : Noctalia rend le thème puis relit la config dans les serveurs en cours (changement de thème en direct).
+    "noctalia/templates/tmux.conf".source = ../config/tmux/noctalia-tmux.conf;
+
+    "noctalia/tmux.toml".text = ''
+      [theme.templates.user.tmux-live]
+      input_path = "templates/tmux.conf"
+      output_path = "$XDG_CONFIG_HOME/tmux/themes/noctalia.conf"
+      post_hook = "${pkgs.writeShellScript "tmux-theme-reload" (builtins.readFile ../config/tmux/reload-theme.sh)}"
+    '';
   };
 }
