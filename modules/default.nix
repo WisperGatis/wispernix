@@ -18,7 +18,6 @@
     ./programs.nix
     ./users.nix
     ./packages.nix
-    ./helium-theme.nix
     ./home-manager.nix
   ];
 }

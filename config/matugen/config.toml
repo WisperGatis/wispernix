@@ -26,10 +26,6 @@ output_path = "~/.config/vesktop/themes/noctalia.theme.css"
 input_path = "~/.config/matugen/templates/helium-manifest.json"
 output_path = "~/.config/wispernix/helium-theme/manifest.json"
 
-[templates.helium-color]
-input_path = "~/.config/matugen/templates/helium-color.txt"
-output_path = "~/.config/wispernix/helium-theme/color.txt"
-
 [templates.wezterm]
 input_path = "~/.config/matugen/templates/wezterm-colors.lua"
 output_path = "~/.config/wezterm/colors/noctalia.lua"
