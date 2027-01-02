@@ -214,7 +214,7 @@
     '';
 
     # tmux : Noctalia rend le thème puis relit la config dans les serveurs en cours (changement de thème en direct).
-    "noctalia/templates/tmux.conf".source = ../config/matugen/templates/tmux.conf;
+    "noctalia/templates/tmux.conf".source = ../config/tmux/noctalia-tmux.conf;
 
     "noctalia/tmux.toml".text = ''
       [theme.templates.user.tmux-live]
