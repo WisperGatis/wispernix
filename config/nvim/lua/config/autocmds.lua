@@ -10,10 +10,10 @@
 -- Palette Matugen (Hyprland) : appliquée ici, une fois les plugins chargés (VeryLazy).
 -- Les erreurs sont affichées au lieu de retomber silencieusement sur le thème par défaut.
 do
-  -- Session Hyprland : palette écrite par Matugen (chemin propre). Sinon : palette de Noctalia.
-  local in_hyprland = vim.env.HYPRLAND_INSTANCE_SIGNATURE ~= nil
-    or (vim.env.XDG_CURRENT_DESKTOP or ""):find("Hyprland") ~= nil
-  local path = vim.fn.expand(in_hyprland and "~/.cache/wispernix/nvim/matugen.lua" or "~/.cache/noctalia/nvim/matugen.lua")
+  -- Palette de Noctalia, dans toutes les sessions (branche d'essai Noctalia sous Hyprland).
+  -- L'ancien chemin Matugen (~/.cache/wispernix/nvim/matugen.lua) n'est plus mis à jour ici :
+  -- il restait figé en clair et Neovim ne suivait pas le mode sombre de Noctalia.
+  local path = vim.fn.expand("~/.cache/noctalia/nvim/matugen.lua")
   -- vim.schedule : on passe après le colorscheme par défaut de LazyVim, sinon il l'écrase.
   vim.schedule(function()
     local ok, theme = pcall(dofile, path)
