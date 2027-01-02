@@ -109,13 +109,13 @@
   # → on pointe cargo explicitement vers le rustc Nix (RUSTC) et on ajoute
   #   ~/.cargo/bin au PATH via extraInit (shell, donc $PATH bien développé).
   environment.sessionVariables = {
-    # Qt (Prism Launcher, etc.) : qt6ct pilote les couleurs, et Noctalia écrit la palette.
-    # cosmic fixe qt.platformTheme = qt5ct par défaut (qui exporte QT_QPA_PLATFORMTHEME=qt5ct,
-    # inutile pour Qt6) : on force qt6ct. Umbriel et driftwm le règlent déjà dans leur env.
-    QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
     RUSTC = "${pkgs.rustc}/bin/rustc";
     RUSTDOC = "${pkgs.rustc}/bin/rustdoc";
   };
+  # Qt (Prism Launcher, etc.) : qt6ct pilote les couleurs, et Noctalia écrit la palette.
+  # cosmic fait exporter qt5ct par qt.nix (environment.variables, priorité normale) : on force
+  # qt6ct à ce niveau, où se fait le conflit. Umbriel et driftwm le règlent déjà dans leur env.
+  environment.variables.QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
   environment.extraInit = ''
     export PATH="$HOME/.cargo/bin:$PATH"
   '';
